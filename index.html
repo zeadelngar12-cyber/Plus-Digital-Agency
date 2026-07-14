@@ -6,23 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plus Digital | Web & API Solutions</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* تكبير حجم منطقة الصورة بالكامل في الـ Hero Section */
+        .hero-img {
+            width: 45% !important;
+            max-width: 550px !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* تكبير الصورة الشخصية نفسها لتملأ المساحة الجديدة */
+        .hero-img img {
+            width: 100% !important;
+            max-width: 500px !important;
+            height: auto !important;
+        }
+    </style>
 </head>
 <body>
   <header>
     <div class="logo">
-        <img src="img/logo.png" alt="">
+        <img src="img/plus-logo.png" alt="Plus Digital Logo">
     </div>
     <div class="nav active">
         <div class="close">
             <img src="img/cross.png" alt="">
         </div>
         <ul>
-            <li>home</li>
-            <li>about</li>
-            <li>services</li>
-            <li>projects</li>
-            <li>contact</li>
-        </ul>
+        </ul><ul>
+            <li data-ar="الرئيسية">home</li>
+            <li data-ar="من نحن">about</li>
+            <li data-ar="خدماتنا">services</li>
+            <li data-ar="أعمالنا">projects</li>
+            <li data-ar="اتصل بنا">contact</li>
+            
+            <!-- زر تغيير اللغة السحري كعنصر مدمج في القائمة -->
+            <li class="lang-btn">Arapi</li>
+          </ul>
     </div>
     <div class="menu">
         <img src="img/menu.png" alt="">
@@ -33,23 +54,71 @@
         <h1>We Build Premium Web & API Solutions</h1>
         <p>Grow your business with Plus Digital Agency. We deliver high-performance websites and custom integrations.</p>
     </div>
-    <div class="hero-img">
-        <img src="img/mainimg.png" alt="">
-    </div>
+   <div class="hero-img">
+          <!-- صورتك الشخصية المميزة -->
+          <img src="img/my-photo.png" alt="My Personal Photo">
+          
+          <!-- نافذة الكود البرمجي التي تغطي نهاية الجاكيت بدلاً من السحابة -->
+          <div class="code-window">
+              <div class="window-header">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+              </div>
+              <div class="window-content">
+                  <code>const developer = ziad elngar;</code>
+              </div>
+          </div>
+
+          <!-- الأكواد والرموز الطائرة حول الصورة بألوان نيون مضيئة -->
+          <span class="code-particle p1">&lt;/div&gt;</span>
+          <span class="code-particle p2">{ CSS: 3D }</span>
+          <span class="code-particle p3">const plus = "Digital";</span>
+          <span class="code-particle p4">&lt;img&gt;</span>
+        </div>
+
   </div>
 
+<script src="js/jquery.js"></script>
+<script>
+$(document).ready(function(){
+    // كود تشغيل القائمة الجانبية
+    $('.menu').click(function(){
+        $('.nav').addClass('active');
+    });
+    $('.close').click(function(){
+        $('.nav').removeClass('active');
+    });
 
- <script src="jquery.js"></script>
- <script>
-    $(jQuery).ready(function(){
-        $('.menu').click(function(){
-         $('.nav').removeClass('active');
-        })
-        $('.close').click(function(){
-         $('.nav').addClass('active');
-        })
-    })
-  </script>
-
+    // كود الترجمة الفورية السحري
+    $('.lang-btn').click(function() {
+        $('body').toggleClass('rtl'); // تشغيل وإيقاف اتجاه اليمين لليسار (RTL)
+        
+        const isArabic = $('body').hasClass('rtl');
+        
+        if (isArabic) {
+            // تحويل الزر ليكتب English عند التحويل للعربي
+            $(this).text('English');
+            
+            // ترجمة كل العناصر التي تحتوي على data-ar
+            $('[data-ar]').each(function() {
+                // حفظ النص الإنجليزي الأصلي أولاً لكي لا نفقده عند العودة
+                if (!$(this).data('en')) {
+                    $(this).data('en', $(this).text());
+                }
+                $(this).text($(this).data('ar'));
+            });
+        } else {
+            // إرجاع الزر ليكتب العربية عند التحويل للإنجليزي
+            $(this).text('العربية');
+            
+            // استعادة النصوص الإنجليزية الأصلية
+            $('[data-en]').each(function() {
+                $(this).text($(this).data('en'));
+            });
+        }
+    });
+});
+</script>
 </body>
 </html>

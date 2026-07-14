@@ -33,7 +33,7 @@ header{
 .hero-section{
     width: 100%;
     height: 100vh;
-    background-image: url("img/background.png");
+    background-image: url("img/background.jpg");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: bottom;
@@ -267,6 +267,232 @@ header{
         margin-top: 0px;
     }
     .logo img{
-        width: 60px;
+        height: 45px;
+        width: auto;
     }
+}
+
+/* ensure header logo is vertically centered */
+header{
+    display: flex;
+    align-items: center;
+}
+
+/* keep logo vertically centered and fixed size */
+.logo img{
+    height: 65px;        /* غيرنا الحجم من 45 لـ 65 بكسل ليكون أكبر وأكثر وضوحاً */
+    width: auto;         /* بيحافظ على أبعاد اللوجو مظبوطة من غير تمطيط */
+    object-fit: contain;
+    display: block;
+    transition: all 0.3s ease; /* حركة ناعمة جداً لو غيرت الحجم */
+}
+/* تأثير الطفو للصورة الشخصية */
+.hero-img img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: floatEffect 3s ease-in-out infinite;
+}
+
+@keyframes floatEffect {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* تكبير حجم منطقة الصورة بالكامل في الـ Hero Section */
+.hero-img {
+    width: 45% !important;       /* جعل مساحة الصورة تأخذ تقريباً نصف الشاشة */
+    max-width: 550px !important;  /* رفع الحد الأقصى للمساحة المتاحة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* تكبير الصورة الشخصية نفسها لتملأ المساحة الجديدة */
+.hero-img img {
+    width: 500% !important;       /* جعل الصورة تفرش بكامل مساحة الحاوية الجديدة */
+    max-width: 700px !important;  /* تحديد أقصى عرض احترافي للصورة */
+    height: auto !important;      /* الحفاظ على أبعاد الصورة دون تمطيط */
+}/* تكبير حجم منطقة الصورة بالكامل في الـ Hero Section */
+.hero-img {
+    max-width: 430px !important;   /* الحجم المثالي المعتمد لـ لقطة الشاشة 79 */
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative !important; /* لجعل نافذة الكود والرموز تدور بداخلها */
+    
+    /* رفع المجموعة بالكامل لأعلى للتخلص من الفراغ السفلي */
+    top: -100px !important;        
+
+    /* تأثير الطفو السحري للمجموعة بأكملها */
+    animation: mainFloatEffect 4s ease-in-out infinite !important;
+}
+
+/* 2. ضبط أبعاد الصورة بداخل الحاوية */
+.hero-img img {
+    width: 750% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* 3. تصميم نافذة الكود التي تغطي نهاية الجاكيت */
+.code-window {
+    position: absolute !important;
+    bottom: -12px !important;       /* تضبط موضع النافذة لتغطي الحافة تماماً */
+    left: 45% !important;          /* في منتصف نهاية الجاكيت */
+    transform: translateX(-50%) !important;
+    width: 220px !important;
+    background: rgba(13, 17, 23, 0.9) !important; /* خلفية داكنة كغرف الأكواد البرمجية */
+    border: 1.5px solid #00d2ff !important;       /* إطار مضيء بلون النيون الأزرق */
+    border-radius: 8px !important;
+    box-shadow: 0 8px 30px rgba(0, 210, 255, 0.3) !important; /* توهج أزرق */
+    padding: 8px 12px !important;
+    z-index: 20 !important;
+    backdrop-filter: blur(4px) !important;
+    pointer-events: none !important;
+}
+
+/* نقاط التحكم في النافذة (أحمر، أصفر، أخضر) */
+.window-header {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+.window-header .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.window-header .dot.red { background-color: #ff5f56; }
+.window-header .dot.yellow { background-color: #ffbd2e; }
+.window-header .dot.green { background-color: #27c93f; }
+
+/* النص البرمجي داخل النافذة */
+.window-content code {
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 11px !important;
+    color: #00d2ff !important;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 4. تأثيرات الأكواد الطائرة حول الصورة */
+.code-particle {
+    position: absolute !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-weight: bold !important;
+    font-size: 12px !important;
+    color: rgba(0, 210, 255, 0.8) !important; /* نيون أزرق */
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.7) !important;
+    pointer-events: none !important;
+    z-index: 5 !important;
+}
+
+/* تحديد مكان وحركة كل كود طائر بشكل مستقل */
+.code-particle.p1 {
+    top: 15% !important;
+    left: -20px !important;
+    animation: orbitFloat1 5s ease-in-out infinite !important;
+}
+.code-particle.p2 {
+    top: 35% !important;
+    right: -40px !important;
+    color: rgba(255, 0, 127, 0.8) !important; /* نيون وردي جذاب للموازنة */
+    text-shadow: 0 0 8px rgba(255, 0, 127, 0.7) !important;
+    animation: orbitFloat2 6s ease-in-out infinite !important;
+}
+.code-particle.p3 {
+    bottom: 40% !important;
+    left: -50px !important;
+    color: rgba(57, 255, 20, 0.8) !important; /* نيون أخضر */
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.7) !important;
+    animation: orbitFloat1 7s ease-in-out infinite !important;
+}
+.code-particle.p4 {
+    top: 70% !important;
+    right: -10px !important;
+    animation: orbitFloat2 5.5s ease-in-out infinite !important;
+}
+
+/* 5. حركات الأنيميشن والطفو المستقلة */
+
+/* حركة الطفو الرئيسية للصورة مع النافذة */
+@keyframes mainFloatEffect {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px); /* ترتفع بنعومة */
+    }
+}
+
+/* الحركة الطائرة الدورانية للأكواد (الاتجاه الأول) */
+@keyframes orbitFloat1 {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(-12px, -15px) rotate(-10deg); }
+}
+
+/* الحركة الطائرة الدورانية للأكواد (الاتجاه الثاني) */
+@keyframes orbitFloat2 {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(15px, -12px) rotate(12deg); }
+}.code-particle.p1 {
+    top: 30% !important;
+    left: 20px !important;    /* قربنا وسم الـ div من رأسك من اليسار */
+    animation: orbitFloat1 5s ease-in-out infinite !important;
+}
+
+.code-particle.p2 {
+    top: 35% !important;
+    right: 25px !important;   /* قربنا كود الـ CSS من كتفك اليمين */
+    color: rgba(255, 0, 127, 0.8) !important; 
+    text-shadow: 0 0 8px rgba(255, 0, 127, 0.7) !important;
+    animation: orbitFloat2 6s ease-in-out infinite !important;
+}
+
+.code-particle.p3 {
+    bottom: 35% !important;
+    left: 15px !important;    /* قربنا كود الـ plus ليكون فوق اللابتوب تماماً */
+    color: rgba(57, 255, 20, 0.8) !important; 
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.7) !important;
+    animation: orbitFloat1 7s ease-in-out infinite !important;
+}
+
+.code-particle.p4 {
+    top: 68% !important;
+    right: 45px !important;   /* قربنا وسم الـ img ليكون تحت ذراعك اليمين */
+    animation: orbitFloat2 5.5s ease-in-out infinite !important;
+}
+/* تنسيق وتكبير اللوجو في الهيدر */
+.logo img {
+    height: 90px !important;       /* قمنا بتكبير الارتفاع من 45px لـ 70px ليكون واضحاً وفخماً */
+    width: auto !important;         /* يحافظ على أبعاد اللوجو المظبوطة دون تمطيط */
+    object-fit: contain !important;
+    display: block !important;
+    transition: all 0.3s ease !important; /* تجعل التكبير ناعم جداً عند تمرير الماوس */
+}
+
+/* لمسة جمالية: تكبير اللوجو قليلاً عند مرور الماوس (Hover) */
+.logo img:hover {
+    transform: scale(1.05) !important;
+}/* تصغير حجم العنوان الرئيسي بشكل متناسق */
+.content h1 {
+    font-size: 30px !important;    /* قمنا بتقليل الحجم لـ 42 بكسل ليكون أكثر أناقة */
+    line-height: 1.4 !important;   /* ضبط المسافة الرأسية بين السطور لعدم تداخل الحروف */
+}
+/* تحريك النصوص لليسر وللأعلى لتجنب اللمبة واللابتوب */
+.content {
+    position: relative !important;
+    left: -50px !important;   /* يحرك الكلام بالكامل ناحية اليسار (يقترب من الحافة) */
+    top: -50px !important;    /* يرفع الكلام بالكامل للأعلى قليلاً */
 }

@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "font"
+		},
+		{
+			"path": "img"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "img"
+	}
+}
