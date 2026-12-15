@@ -273,10 +273,12 @@ html[dir="ltr"] .form select{background-position:calc(100% - 24px) 22px,calc(100
 }
 @media (max-width:760px){
   .burger{display:flex}
+  /* the header's backdrop-filter would trap the fixed nav panel inside the header box */
+  .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,6,28,.96)}
   .nav{
     position:fixed;inset-block:0;inset-inline-end:0;z-index:60;
     width:min(82vw,320px);flex-direction:column;align-items:flex-start;justify-content:center;
-    gap:22px;padding:32px;background:rgba(7,8,34,.98);
+    gap:22px;padding:32px;background:#070822;
     border-inline-start:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.5);
     transform:translateX(-110%);
     transition:transform .3s ease;
