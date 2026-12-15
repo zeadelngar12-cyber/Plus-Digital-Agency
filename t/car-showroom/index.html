@@ -173,7 +173,10 @@ function renderCars(){
   var h = "";
   CARS.forEach(function(c){
     if(active !== "الكل" && c.type !== active) return;
-    h += '<div class="car"><div class="ph">' + ICON + '</div><div class="bd">' +
+    var ph = (c.photos && c.photos[0])
+      ? '<div class="ph" style="background-image:url(' + c.photos[0] + ');background-size:cover;background-position:center"></div>'
+      : '<div class="ph">' + ICON + '</div>';
+    h += '<div class="car">' + ph + '<div class="bd">' +
          '<h3>' + c.name + ' ' + c.year + '</h3>' +
          '<div class="specs">' + c.km + ' كم — ' + c.type + '<br>' + c.note + '</div>' +
          '<div class="row"><div class="price">' + c.price + ' ج</div><div class="sp"></div>' +
@@ -224,7 +227,35 @@ function loadShop(){
   } catch (e) {}
 }
 
-renderContact(); renderMedia(); renderChips(); renderCars(); loadShop();
+function loadCars(){
+  try {
+    fetch("https://rvsjckagzjismlrhveso.supabase.co/rest/v1/rpc/pd_cars_list", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": "sb_publishable_hB_Df_Z8Rm5HhSyVLEFDGQ__EZ8Gbg7",
+        "Authorization": "Bearer sb_publishable_hB_Df_Z8Rm5HhSyVLEFDGQ__EZ8Gbg7"
+      },
+      body: "{}"
+    }).then(function (r) { return r.json(); }).then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) return;
+      CARS = rows.map(function (c) {
+        return {
+          name: c.name || "",
+          type: c.gear || "عربيات",
+          year: c.year || "",
+          km: c.km || "",
+          price: c.price || "",
+          note: c.note || "",
+          photos: c.photos || []
+        };
+      });
+      renderCars();
+    }).catch(function () {});
+  } catch (e) {}
+}
+
+renderContact(); renderMedia(); renderChips(); renderCars(); loadShop(); loadCars();
 </script>
 </body>
 </html>

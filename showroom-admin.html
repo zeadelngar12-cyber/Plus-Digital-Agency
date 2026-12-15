@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة معرض أوتوزين | بلس ديجيتال</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0b1030;--line:#e6e9f2;--muted:#6b7391;--bg:#f6f7fb;--cy:#22d3ee;--bl:#3b82f6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:16px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}
+  label span{display:block;margin-bottom:5px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  textarea{min-height:70px;resize:vertical}
+  button{border:0;border-radius:10px;padding:11px 18px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;background:var(--ink);color:#fff}
+  button.gh{background:#eef1f8;color:var(--ink)}
+  button.del{background:#fdecec;color:#a11212}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .msg{font-size:13px;font-weight:700;margin-top:10px}
+  .ok{color:#0b6b34}.err{color:#a11212}
+  .car{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+  .car img{width:56px;height:42px;object-fit:cover;border-radius:8px;background:#eef1f8}
+  .car .t{flex:1;min-width:0}
+  .car b{font-size:14px;display:block}
+  .car small{color:var(--muted);font-size:12px}
+  .hide{display:none}
+  .tag{font-size:11px;background:#eef1f8;color:var(--muted);border-radius:6px;padding:2px 6px;margin-inline-start:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إدارة معرض أوتوزين</h1>
+  <p class="sub">من هنا بتعدّل بيانات التواصل والبانر والفيديو، وتضيف أو تشيل عربيات بصورها.</p>
+
+  <div class="card" id="gate">
+    <h2>ادخل بكلمة سر الداشبورد</h2>
+    <label><span>كلمة السر</span><input type="password" id="pass" autocomplete="current-password"></label>
+    <button id="loginBtn">دخول</button>
+    <p class="msg err" id="gateMsg"></p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card">
+      <h2>إعدادات المعرض</h2>
+      <div class="grid">
+        <label><span>رقم التليفون</span><input id="s_phone" placeholder="01012345678"></label>
+        <label><span>رقم الواتس (بصيغة دولية)</span><input id="s_whatsapp" placeholder="201012345678"></label>
+        <label><span>العنوان</span><input id="s_address" placeholder="الجيزة — شارع …"></label>
+        <label><span>لينك صورة البانر</span><input id="s_banner" placeholder="https://…"></label>
+        <label><span>لينك فيديو الافتتاح (يوتيوب أو mp4)</span><input id="s_video" placeholder="https://youtu.be/…"></label>
+        <label><span>فيسبوك</span><input id="s_facebook" placeholder="https://facebook.com/…"></label>
+        <label><span>إنستجرام</span><input id="s_instagram" placeholder="https://instagram.com/…"></label>
+        <label><span>تيك توك</span><input id="s_tiktok" placeholder="https://tiktok.com/@…"></label>
+      </div>
+      <div class="row"><button id="saveShop">حفظ الإعدادات</button><span class="msg" id="shopMsg"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>العربيات</h2>
+      <div id="carsList"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <h2 id="formTitle">إضافة عربية</h2>
+      <input type="hidden" id="c_id">
+      <div class="grid">
+        <label><span>اسم العربية *</span><input id="c_name" placeholder="تويوتا كورولا"></label>
+        <label><span>السنة</span><input id="c_year" inputmode="numeric" placeholder="2021"></label>
+        <label><span>السعر (ج)</span><input id="c_price" placeholder="850,000"></label>
+        <label><span>الكيلومترات</span><input id="c_km" placeholder="145,000"></label>
+        <label><span>الفتيس</span><input id="c_gear" placeholder="أوتوماتيك"></label>
+        <label><span>ترتيب الظهور</span><input id="c_sort" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <label><span>تفاصيل قصيرة</span><input id="c_note" placeholder="بنزين — فبريكة — مالك أول"></label>
+      <label><span>صور العربية</span><input type="file" id="c_files" accept="image/*" multiple></label>
+      <div id="c_thumbs" class="row" style="margin-bottom:12px"></div>
+      <label><span>أو الصق لينكات صور (سطر لكل صورة)</span><textarea id="c_photos" placeholder="https://…"></textarea></label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="c_hidden" style="width:auto"> <span style="margin:0">مخفية من الصفحة</span></label>
+      <div class="row"><button id="saveCar">حفظ العربية</button><button class="gh" id="resetCar">جديدة</button><span class="msg" id="carMsg"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var URL_ = "https://rvsjckagzjismlrhveso.supabase.co";
+var KEY = "sb_publishable_hB_Df_Z8Rm5HhSyVLEFDGQ__EZ8Gbg7";
+var PASS = "";
+var PHOTOS = [];
+
+function rpc(fn, args){
+  return fetch(URL_ + "/rest/v1/rpc/" + fn, {
+    method: "POST",
+    headers: {"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},
+    body: JSON.stringify(args)
+  }).then(function(r){ return r.json(); });
+}
+function $(id){ return document.getElementById(id); }
+function msg(el, text, ok){ el.className = "msg " + (ok ? "ok" : "err"); el.textContent = text; }
+
+function fillShop(d){
+  ["phone","whatsapp","address","banner","video","facebook","instagram","tiktok"].forEach(function(k){
+    var key = (k === "banner" || k === "video") ? k + "_url" : k;
+    $("s_" + k).value = (d && (d[key] || d[k])) || "";
+  });
+}
+function loadShop(){ rpc("pd_showroom_get", {}).then(function(d){ fillShop(d || {}); }).catch(function(){}); }
+
+function loadCars(){
+  rpc("pd_cars_admin", { pass: PASS }).then(function(res){
+    if (!res || !res.ok) { msg($("carMsg"), "كلمة السر غلط أو الجدول لسه مش متظبط.", false); return; }
+    var cars = res.cars || [];
+    $("carsList").innerHTML = cars.length ? cars.map(function(c){
+      var img = (c.photos && c.photos[0]) ? '<img src="' + c.photos[0] + '" alt="">' : '<img alt="">';
+      return '<div class="car">' + img +
+        '<div class="t"><b>' + c.name + ' ' + (c.year || '') + (c.hidden ? '<span class="tag">مخفية</span>' : '') +
+        '</b><small>' + [c.price ? c.price + ' ج' : '', c.km ? c.km + ' كم' : '', c.gear || ''].filter(Boolean).join(' · ') + '</small></div>' +
+        '<button class="gh" data-edit="' + c.id + '">تعديل</button>' +
+        '<button class="del" data-del="' + c.id + '">حذف</button></div>';
+    }).join("") : '<p class="sub">مفيش عربيات مضافة لسه.</p>';
+    window.__cars = cars;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit]"), function(b){
+      b.onclick = function(){ editCar(b.getAttribute("data-edit")); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function(b){
+      b.onclick = function(){
+        if (!confirm("متأكد من حذف العربية؟")) return;
+        rpc("pd_car_delete", { pass: PASS, rid: b.getAttribute("data-del") }).then(function(){ loadCars(); });
+      };
+    });
+  }).catch(function(){ msg($("carMsg"), "مش قادر أوصل لقاعدة البيانات.", false); });
+}
+
+function editCar(id){
+  var c = (window.__cars || []).filter(function(x){ return x.id === id; })[0];
+  if (!c) return;
+  $("formTitle").textContent = "تعديل عربية";
+  $("c_id").value = c.id; $("c_name").value = c.name || ""; $("c_year").value = c.year || "";
+  $("c_price").value = c.price || ""; $("c_km").value = c.km || ""; $("c_gear").value = c.gear || "";
+  $("c_note").value = c.note || ""; $("c_sort").value = c.sort_order || 0; $("c_hidden").checked = !!c.hidden;
+  PHOTOS = (c.photos || []).slice();
+  $("c_photos").value = PHOTOS.join("\n");
+  drawThumbs();
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+function resetCar(){
+  $("formTitle").textContent = "إضافة عربية";
+  ["c_id","c_name","c_year","c_price","c_km","c_gear","c_note","c_photos"].forEach(function(k){ $(k).value = ""; });
+  $("c_sort").value = 0; $("c_hidden").checked = false; PHOTOS = []; $("c_files").value = ""; drawThumbs();
+}
+function drawThumbs(){
+  $("c_thumbs").innerHTML = PHOTOS.map(function(u){
+    return '<img src="' + u + '" style="width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #e6e9f2">';
+  }).join("");
+}
+
+async function uploadFiles(files){
+  for (var i = 0; i < files.length; i++){
+    var f = files[i];
+    var ext = (f.name.split(".").pop() || "jpg").toLowerCase();
+    var path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+    var res = await fetch(URL_ + "/storage/v1/object/showroom/" + path, {
+      method: "POST",
+      headers: {"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":f.type || "image/jpeg","x-upsert":"true"},
+      body: f
+    });
+    if (res.ok) PHOTOS.push(URL_ + "/storage/v1/object/public/showroom/" + path);
+    else msg($("carMsg"), "فشل رفع صورة: " + f.name, false);
+  }
+  drawThumbs();
+}
+
+$("loginBtn").onclick = function(){
+  var p = $("pass").value.trim();
+  if (!p) return;
+  rpc("pd_cars_admin", { pass: p }).then(function(res){
+    if (res && res.ok) {
+      PASS = p; $("gate").classList.add("hide"); $("app").classList.remove("hide");
+      loadShop(); loadCars();
+    } else { msg($("gateMsg"), "كلمة السر غلط.", false); }
+  }).catch(function(){ msg($("gateMsg"), "مش قادر أوصل لقاعدة البيانات.", false); });
+};
+
+$("saveShop").onclick = function(){
+  var p = {
+    phone: $("s_phone").value.trim(), whatsapp: $("s_whatsapp").value.trim(),
+    address: $("s_address").value.trim(), banner_url: $("s_banner").value.trim(),
+    video_url: $("s_video").value.trim(), facebook: $("s_facebook").value.trim(),
+    instagram: $("s_instagram").value.trim(), tiktok: $("s_tiktok").value.trim()
+  };
+  rpc("pd_showroom_save", { pass: PASS, p: p }).then(function(res){
+    if (res && res.ok) msg($("shopMsg"), "اتحفظ ✅", true); else msg($("shopMsg"), "مش اتحفظ — راجع كلمة السر.", false);
+  });
+};
+
+$("saveCar").onclick = async function(){
+  var files = $("c_files").files;
+  if (files && files.length) await uploadFiles(files);
+  var extra = $("c_photos").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  var photos = PHOTOS.concat(extra.filter(function(u){ return PHOTOS.indexOf(u) === -1; }));
+  var p = {
+    id: $("c_id").value, name: $("c_name").value.trim(), year: $("c_year").value.trim(),
+    price: $("c_price").value.trim(), km: $("c_km").value.trim(), gear: $("c_gear").value.trim(),
+    note: $("c_note").value.trim(), photos: photos, hidden: $("c_hidden").checked,
+    sort_order: $("c_sort").value.trim() || 0
+  };
+  if (p.name.length < 2) { msg($("carMsg"), "اكتب اسم العربية.", false); return; }
+  rpc("pd_car_save", { pass: PASS, p: p }).then(function(res){
+    if (res && res.ok) { msg($("carMsg"), "اتحفظت ✅", true); resetCar(); loadCars(); }
+    else msg($("carMsg"), "مش اتحفظت — راجع البيانات.", false);
+  });
+};
+$("resetCar").onclick = resetCar;
+$("c_files").onchange = function(){ if (this.files.length) uploadFiles(this.files); };
+</script>
+</body>
+</html>

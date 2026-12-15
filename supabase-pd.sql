@@ -199,3 +199,112 @@ end $$;
 
 grant execute on function public.pd_showroom_get() to anon, authenticated;
 grant execute on function public.pd_showroom_save(text, jsonb) to anon, authenticated;
+
+-- ---------- مخزون عربيات المعرض ----------
+create table if not exists public.pd_cars (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null,
+  year int,
+  price text,
+  km text,
+  gear text,
+  note text,
+  photos text[] not null default '{}',
+  hidden boolean not null default false,
+  sort_order int not null default 0
+);
+alter table public.pd_cars enable row level security;
+
+create or replace function public.pd_cars_list()
+returns jsonb language sql security definer set search_path = public as $$
+  select coalesce(jsonb_agg(to_jsonb(c) order by c.sort_order, c.created_at desc), '[]'::jsonb)
+  from public.pd_cars c where c.hidden = false;
+$$;
+
+create or replace function public.pd_cars_admin(pass text)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare h text;
+begin
+  select value into h from public.pd_settings where key = 'pass_hash';
+  if h is null or extensions.crypt(coalesce(pass, ''), h) <> h then
+    return jsonb_build_object('ok', false, 'error', 'pass');
+  end if;
+  return jsonb_build_object('ok', true, 'cars', coalesce((
+    select jsonb_agg(to_jsonb(c) order by c.sort_order, c.created_at desc) from public.pd_cars c), '[]'::jsonb));
+end $$;
+
+create or replace function public.pd_car_save(pass text, p jsonb)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare h text; v_id uuid;
+begin
+  select value into h from public.pd_settings where key = 'pass_hash';
+  if h is null or extensions.crypt(coalesce(pass, ''), h) <> h then
+    return jsonb_build_object('ok', false, 'error', 'pass');
+  end if;
+  if length(trim(coalesce(p->>'name', ''))) < 2 then
+    return jsonb_build_object('ok', false, 'error', 'name');
+  end if;
+  v_id := nullif(p->>'id', '')::uuid;
+  if v_id is null then
+    insert into public.pd_cars(name, year, price, km, gear, note, photos, hidden, sort_order)
+    values (left(trim(p->>'name'), 80),
+            nullif(regexp_replace(coalesce(p->>'year',''), '\D', '', 'g'), '')::int,
+            left(coalesce(p->>'price',''), 30),
+            left(coalesce(p->>'km',''), 30),
+            left(coalesce(p->>'gear',''), 30),
+            left(coalesce(p->>'note',''), 500),
+            coalesce(array(select jsonb_array_elements_text(coalesce(p->'photos','[]'::jsonb))), '{}'),
+            coalesce((p->>'hidden')::boolean, false),
+            coalesce((p->>'sort_order')::int, 0))
+    returning id into v_id;
+  else
+    update public.pd_cars set
+      name = left(trim(p->>'name'), 80),
+      year = nullif(regexp_replace(coalesce(p->>'year',''), '\D', '', 'g'), '')::int,
+      price = left(coalesce(p->>'price',''), 30),
+      km = left(coalesce(p->>'km',''), 30),
+      gear = left(coalesce(p->>'gear',''), 30),
+      note = left(coalesce(p->>'note',''), 500),
+      photos = coalesce(array(select jsonb_array_elements_text(coalesce(p->'photos','[]'::jsonb))), '{}'),
+      hidden = coalesce((p->>'hidden')::boolean, false),
+      sort_order = coalesce((p->>'sort_order')::int, 0)
+    where id = v_id;
+  end if;
+  return jsonb_build_object('ok', true, 'id', v_id);
+end $$;
+
+create or replace function public.pd_car_delete(pass text, rid uuid)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare h text;
+begin
+  select value into h from public.pd_settings where key = 'pass_hash';
+  if h is null or extensions.crypt(coalesce(pass, ''), h) <> h then
+    return jsonb_build_object('ok', false, 'error', 'pass');
+  end if;
+  delete from public.pd_cars where id = rid;
+  return jsonb_build_object('ok', true);
+end $$;
+
+grant execute on function public.pd_cars_list() to anon, authenticated;
+grant execute on function public.pd_cars_admin(text) to anon, authenticated;
+grant execute on function public.pd_car_save(text, jsonb) to anon, authenticated;
+grant execute on function public.pd_car_delete(text, uuid) to anon, authenticated;
+
+-- ---------- مجلد الصور (صور العربيات والبانر) ----------
+insert into storage.buckets (id, name, public)
+values ('showroom', 'showroom', true)
+on conflict (id) do nothing;
+
+do $$
+begin
+  if not exists (select 1 from pg_policies where schemaname='storage' and tablename='objects' and policyname='showroom_public_read') then
+    create policy showroom_public_read on storage.objects for select using (bucket_id = 'showroom');
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='storage' and tablename='objects' and policyname='showroom_admin_write') then
+    create policy showroom_admin_write on storage.objects for insert to anon with check (bucket_id = 'showroom');
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='storage' and tablename='objects' and policyname='showroom_admin_delete') then
+    create policy showroom_admin_delete on storage.objects for delete to anon using (bucket_id = 'showroom');
+  end if;
+end $$;
