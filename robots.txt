@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeadelngar12-cyber.github.io/Plus-Digital-Agency/sitemap.xml
