@@ -1,124 +1,299 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>  <!-- ===( PLUS DIGITAL )=== -->
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plus Digital | Web & API Solutions</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        /* تكبير حجم منطقة الصورة بالكامل في الـ Hero Section */
-        .hero-img {
-            width: 45% !important;
-            max-width: 550px !important;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* تكبير الصورة الشخصية نفسها لتملأ المساحة الجديدة */
-        .hero-img img {
-            width: 100% !important;
-            max-width: 500px !important;
-            height: auto !important;
-        }
-    </style>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بلس ديجيتال | Plus Digital — مواقع وأنظمة للكافيهات والمتاجر</title>
+<meta name="description" content="بلس ديجيتال بنبني منيو QR ونظام طلبات ولوحة تحكم للكافيهات والمطاعم، ومواقع ومتاجر للمشاريع، ونساعدك تظهر على جوجل.">
+<meta name="theme-color" content="#05061c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="بلس ديجيتال | Plus Digital">
+<meta property="og:description" content="منيو QR ونظام طلبات ولوحة تحكم للكافيهات، مواقع ومتاجر للمشاريع، وظهور على جوجل.">
+<meta property="og:image" content="img/my-photo.png">
+<link rel="icon" href="img/plus-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="logo">
-        <img src="img/plus-logo.png" alt="Plus Digital Logo">
-    </div>
-    <div class="nav active">
-        <div class="close">
-            <img src="img/cross.png" alt="">
-        </div>
-        <ul>
-        </ul><ul>
-            <li data-ar="الرئيسية">home</li>
-            <li data-ar="من نحن">about</li>
-            <li data-ar="خدماتنا">services</li>
-            <li data-ar="أعمالنا">projects</li>
-            <li data-ar="اتصل بنا">contact</li>
-            
-            <!-- زر تغيير اللغة السحري كعنصر مدمج في القائمة -->
-            <li class="lang-btn">Arapi</li>
-          </ul>
-    </div>
-    <div class="menu">
-        <img src="img/menu.png" alt="">
-    </div>
-  </header>
-  <div class="hero-section">
-    <div class="content">
-        <h1>We Build Premium Web & API Solutions</h1>
-        <p>Grow your business with Plus Digital Agency. We deliver high-performance websites and custom integrations.</p>
-    </div>
-   <div class="hero-img">
-          <!-- صورتك الشخصية المميزة -->
-          <img src="img/my-photo.png" alt="My Personal Photo">
-          
-          <!-- نافذة الكود البرمجي التي تغطي نهاية الجاكيت بدلاً من السحابة -->
-          <div class="code-window">
-              <div class="window-header">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
-              </div>
-              <div class="window-content">
-                  <code>const developer = ziad elngar;</code>
-              </div>
-          </div>
 
-          <!-- الأكواد والرموز الطائرة حول الصورة بألوان نيون مضيئة -->
-          <span class="code-particle p1">&lt;/div&gt;</span>
-          <span class="code-particle p2">{ CSS: 3D }</span>
-          <span class="code-particle p3">const plus = "Digital";</span>
-          <span class="code-particle p4">&lt;img&gt;</span>
-        </div>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Plus Digital">
+    <span class="logo-chip"><img src="img/plus-logo.png" alt="Plus Digital"></span>
+  </a>
 
+  <nav class="nav" id="nav">
+    <a href="#services" data-en="Services">خدماتنا</a>
+    <a href="#work" data-en="Work">أعمالنا</a>
+    <a href="#system" data-en="Request a system">اطلب نظام</a>
+    <a href="#agent" data-en="Become an agent">تقديم وكيل</a>
+    <a href="#contact" data-en="Contact">تواصل</a>
+    <a class="btn btn-wa" href="https://wa.me/201012152609" target="_blank" rel="noopener">واتساب</a>
+    <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
+  </nav>
+
+  <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="kicker" data-en="Plus Digital — websites &amp; systems">بلس ديجيتال — مواقع وأنظمة</span>
+        <h1 data-en="A QR menu, a dashboard, and a site that shows up on Google">منيو QR ولوحة تحكم لشغلك، وموقع بيظهرك على جوجل</h1>
+        <p data-en="We build ordering systems for cafés, restaurants and shops, fast Arabic/English websites, and we get you found on Google. Clear price before we start.">بنبني أنظمة طلبات للكافيهات والمطاعم والمتاجر، ومواقع سريعة بالعربي والإنجليزي، ونساعدك تظهر على جوجل. السعر معروف قبل ما نبدأ.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#system" data-en="Request a system">اطلب نظام لشغلك</a>
+          <a class="btn btn-ghost" href="#agent" data-en="Become an agent">قدّم كـ وكيل</a>
+        </div>
+        <ul class="hero-points">
+          <li data-en="QR menu + manager dashboard">منيو QR + لوحة تحكم للمدير</li>
+          <li data-en="Arabic / English websites">مواقع عربي وإنجليزي</li>
+          <li data-en="Found on Google">ظهور على جوجل</li>
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <div class="glow" aria-hidden="true"></div>
+        <img class="hero-photo" src="img/my-photo.png" alt="زياد النجار — مؤسس بلس ديجيتال">
+        <div class="code-chip" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><code>const founder = "ziad elngar";</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Services">الخدمات</span>
+        <h2 data-en="What we build for you">بنعمل لك إيه</h2>
+        <p data-en="Everything we sell is something we built and ran ourselves — not a template we resell.">كل حاجة بنبيعها عملناها وشغلناها بنفسنا — مش قالب بنبيعه.</p>
+      </div>
+
+      <div class="grid services">
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg>
+          </span>
+          <h3 data-en="QR menu &amp; ordering">منيو QR ونظام طلبات</h3>
+          <p data-en="Your menu on a QR code. The customer orders from the phone and the order lands on your dashboard instantly.">منيو على باركود، العميل يطلب من موبايله، والطلب يوصل للوحة التحكم في نفس اللحظة.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14v3M12 12v5M16 15v2"/></svg>
+          </span>
+          <h3 data-en="Manager dashboard">لوحة تحكم للمدير</h3>
+          <p data-en="Follow orders, close the day's cash, hide an item when it runs out, and keep the whole menu in your hand.">تابع الطلبات، اقفل حساب اليوم، اخفي صنف خلص، وكل المنيو في إيدك.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4" width="19" height="15" rx="2"/><path d="M2.5 8.5h19M6 6.2h.01M8.5 6.2h.01"/><path d="M7 12.5h6M7 15.5h4"/></svg>
+          </span>
+          <h3 data-en="Website for your business">موقع تعريفي لشغلك</h3>
+          <p data-en="A fast site with your photo, your work and your services, in Arabic and English, with a WhatsApp button.">صفحة سريعة فيها صور شغلك وخدماتك، عربي وإنجليزي، وزر واتساب على طول.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20.5 7H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+          </span>
+          <h3 data-en="Online store / catalogue">متجر وكتالوج منتجات</h3>
+          <p data-en="Show products, sizes and prices, and take the order straight to WhatsApp or to your dashboard.">اعرض المنتجات والمقاسات والأسعار، والطلب يوصل على واتساب أو للوحة التحكم.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8.5 8.5 5 12l3.5 3.5M15.5 8.5 19 12l-3.5 3.5M13.5 6l-3 12"/></svg>
+          </span>
+          <h3 data-en="Custom systems &amp; integrations">أنظمة مخصصة وربط خدمات</h3>
+          <p data-en="A system built around how your business actually runs, connected to the tools you already use.">نظام على مقاس شغلك بالظبط، ومربوط بالأدوات اللي بتستخدمها أصلاً.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M11 8.2v5.6M8.2 11h5.6"/></svg>
+          </span>
+          <h3 data-en="Getting found on Google">الظهور على جوجل</h3>
+          <p data-en="A Google Business profile with your services, photos and location, so people find you when they search.">بروفايل جوجل بيزنس بالخدمات والصور والموقع، عشان تلاقيك لما حد يدوّر عليك.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="section alt" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Work">أعمالنا</span>
+        <h2 data-en="Systems that are live right now">أنظمة شغّالة دلوقتي</h2>
+        <p data-en="Open any of them and try it yourself.">افتح أي واحدة وجربها بنفسك.</p>
+      </div>
+
+      <div class="grid work">
+        <a class="work-card" href="https://friday-cafe.pages.dev/" target="_blank" rel="noopener">
+          <span class="work-tag" data-en="QR menu + dashboard">منيو QR + لوحة تحكم</span>
+          <h3>كافيه فرايدي</h3>
+          <p data-en="A real café menu on a QR code, with orders going to the manager dashboard.">منيو كافيه حقيقي على باركود، والطلبات بتوصل للوحة المدير.</p>
+          <span class="work-link" data-en="Open the site ↗">افتح الموقع ↗</span>
+        </a>
+
+        <a class="work-card" href="https://cafe-demo-7t0.pages.dev/" target="_blank" rel="noopener">
+          <span class="work-tag" data-en="Demo">نسخة تجريبية</span>
+          <h3 data-en="Café demo">نسخة تجريبية للكافيهات</h3>
+          <p data-en="The same system as a clean copy you can try with your own menu.">نفس النظام كنسخة نضيفة تجربها بمنيوك.</p>
+          <span class="work-link" data-en="Open the site ↗">افتح الموقع ↗</span>
+        </a>
+
+        <a class="work-card" href="https://shop-demo-5g2.pages.dev/" target="_blank" rel="noopener">
+          <span class="work-tag" data-en="Store">متجر</span>
+          <h3 data-en="Clothing store demo">متجر ملابس — نسخة تجريبية</h3>
+          <p data-en="Products, sizes and prices, and the order goes straight to WhatsApp.">منتجات ومقاسات وأسعار، والطلب يوصل على واتساب على طول.</p>
+          <span class="work-link" data-en="Open the site ↗">افتح الموقع ↗</span>
+        </a>
+
+        <a class="work-card" href="https://zeadelngar12-cyber.github.io/abu-zein-cars/" target="_blank" rel="noopener">
+          <span class="work-tag" data-en="Website">موقع تعريفي</span>
+          <h3 data-en="Abu Zein Cars">أبو زين للسيارات</h3>
+          <p data-en="A showroom site in Arabic and English with the cars and a way to contact you.">موقع معرض سيارات عربي وإنجليزي فيه العربيات وطريقة تواصل.</p>
+          <span class="work-link" data-en="Open the site ↗">افتح الموقع ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SYSTEM REQUEST ================= -->
+  <section class="section" id="system">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Request a system">طلب نظام</span>
+        <h2 data-en="Tell us about your business">قول لنا على شغلك</h2>
+        <p data-en="Fill this in and we'll message you on WhatsApp with the price and how long it takes.">املا البيانات وهنكلمك على واتساب بالسعر والمدة.</p>
+      </div>
+
+      <form class="form" id="systemForm" novalidate>
+        <div class="row">
+          <label>
+            <span data-en="Your name">اسمك</span>
+            <input type="text" name="name" autocomplete="name" required maxlength="80">
+          </label>
+          <label>
+            <span data-en="WhatsApp number">رقم الواتساب</span>
+            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="01xxxxxxxxx">
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span data-en="Business name">اسم النشاط</span>
+            <input type="text" name="business" maxlength="80" placeholder="كافيه / مطعم / متجر…">
+          </label>
+          <label>
+            <span data-en="What do you need?">محتاج إيه؟</span>
+            <select name="kind">
+              <option value="منيو QR ونظام طلبات" data-en="QR menu &amp; ordering">منيو QR ونظام طلبات</option>
+              <option value="موقع تعريفي" data-en="Business website">موقع تعريفي</option>
+              <option value="متجر / كتالوج منتجات" data-en="Store / catalogue">متجر / كتالوج منتجات</option>
+              <option value="نظام إدارة مخصص" data-en="Custom system">نظام إدارة مخصص</option>
+              <option value="ظهور على جوجل" data-en="Google presence">ظهور على جوجل</option>
+              <option value="مش متأكد" data-en="Not sure yet">مش متأكد</option>
+            </select>
+          </label>
+        </div>
+        <label class="full">
+          <span data-en="Anything else?">أي تفاصيل تحب تضيفها؟</span>
+          <textarea name="note" rows="4" maxlength="1000" placeholder="مثال: عندي منيو 40 صنف وعايز الطلبات توصل على تابلت الكاشير"></textarea>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" data-en="Send the request">ابعت الطلب</button>
+          <p class="form-msg" id="systemMsg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= AGENT ================= -->
+  <section class="section alt" id="agent">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Become an agent">تقديم وكيل</span>
+        <h2 data-en="Bring us a café, keep the difference">جيب لنا كافيه وخد الفرق</h2>
+        <p data-en="You find the client and agree the price. We build and run the system. You keep everything above our share.">انت بتجيب العميل وتتفق على السعر، واحنا بنبني ونشغّل النظام. الفرق اللي فوق نصيبنا بيبقى لك.</p>
+      </div>
+
+      <form class="form" id="agentForm" novalidate>
+        <div class="row">
+          <label>
+            <span data-en="Your name">اسمك</span>
+            <input type="text" name="name" autocomplete="name" required maxlength="80">
+          </label>
+          <label>
+            <span data-en="WhatsApp number">رقم الواتساب</span>
+            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="01xxxxxxxxx">
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span data-en="City / area">المحافظة أو المنطقة</span>
+            <input type="text" name="city" maxlength="80" placeholder="الجيزة / القاهرة / …">
+          </label>
+          <label>
+            <span data-en="How many clients can you bring?">تقدر تجيب كام عميل؟</span>
+            <select name="clients">
+              <option value="1-2" data-en="1 to 2">١ لـ ٢</option>
+              <option value="3-5" data-en="3 to 5">٣ لـ ٥</option>
+              <option value="أكتر من 5" data-en="More than 5">أكتر من ٥</option>
+              <option value="مش عارف" data-en="Not sure">مش عارف</option>
+            </select>
+          </label>
+        </div>
+        <label class="full">
+          <span data-en="Tell us about yourself">احكيلنا عنك</span>
+          <textarea name="note" rows="4" maxlength="1000" placeholder="بتشتغل إيه؟ عندك علاقات بكافيهات أو محلات؟"></textarea>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" data-en="Send my application">ابعت التقديم</button>
+          <p class="form-msg" id="agentMsg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <span class="eyebrow" data-en="Contact">تواصل</span>
+          <h2 data-en="Talk to us on WhatsApp">كلمنا على واتساب</h2>
+          <p data-en="Send a message and we'll reply with the price and the next step. No long forms.">ابعت رسالة وهنرد عليك بالسعر والخطوة الجاية. من غير لف ودوران.</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-primary big" href="https://wa.me/201012152609" target="_blank" rel="noopener">واتساب: 0101 215 2609</a>
+          <a class="btn btn-ghost big" href="mailto:zeadelngar12@gmail.com">zeadelngar12@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <span class="logo-chip small"><img src="img/plus-logo.png" alt="Plus Digital"></span>
+    <p data-en="Plus Digital — websites, systems and QR menus. Cairo / Giza, Egypt.">بلس ديجيتال — مواقع وأنظمة ومنيو QR. القاهرة / الجيزة، مصر.</p>
+    <p class="muted" data-en="© 2026 Plus Digital">© ٢٠٢٦ بلس ديجيتال</p>
   </div>
+</footer>
 
-<script src="js/jquery.js"></script>
-<script>
-$(document).ready(function(){
-    // كود تشغيل القائمة الجانبية
-    $('.menu').click(function(){
-        $('.nav').addClass('active');
-    });
-    $('.close').click(function(){
-        $('.nav').removeClass('active');
-    });
-
-    // كود الترجمة الفورية السحري
-    $('.lang-btn').click(function() {
-        $('body').toggleClass('rtl'); // تشغيل وإيقاف اتجاه اليمين لليسار (RTL)
-        
-        const isArabic = $('body').hasClass('rtl');
-        
-        if (isArabic) {
-            // تحويل الزر ليكتب English عند التحويل للعربي
-            $(this).text('English');
-            
-            // ترجمة كل العناصر التي تحتوي على data-ar
-            $('[data-ar]').each(function() {
-                // حفظ النص الإنجليزي الأصلي أولاً لكي لا نفقده عند العودة
-                if (!$(this).data('en')) {
-                    $(this).data('en', $(this).text());
-                }
-                $(this).text($(this).data('ar'));
-            });
-        } else {
-            // إرجاع الزر ليكتب العربية عند التحويل للإنجليزي
-            $(this).text('العربية');
-            
-            // استعادة النصوص الإنجليزية الأصلية
-            $('[data-en]').each(function() {
-                $(this).text($(this).data('en'));
-            });
-        }
-    });
-});
-</script>
+<script src="site.js"></script>
 </body>
 </html>

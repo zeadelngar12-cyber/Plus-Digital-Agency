@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة بلس ديجيتال</title>
+<link rel="icon" href="img/plus-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#05061c; --ink-3:#0d1033; --card:rgba(255,255,255,.05); --line:rgba(255,255,255,.12);
+    --cyan:#00d2ff; --cream:#f5f2ea; --muted:#a3aac4; --green:#25d366; --red:#ff7b7b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(900px 420px at 80% 0%,rgba(0,210,255,.14),transparent 60%),
+      radial-gradient(700px 400px at 5% 0%,rgba(123,92,255,.16),transparent 60%),
+      var(--ink);
+    color:var(--cream);font-family:"Cairo",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    min-height:100vh;padding:22px 16px 60px;
+  }
+  .shell{max-width:900px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:22px}
+  .logo-chip{background:#fff;border-radius:12px;padding:5px 11px;display:inline-flex;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .logo-chip img{height:28px;width:auto}
+  .brand b{font-size:17px;font-weight:800;color:#fff}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  h1{font-size:22px;font-weight:800;margin-bottom:6px;color:#fff}
+  .sub{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+  label{display:block;font-size:13.5px;font-weight:700;color:#cfd6ee;margin:14px 0 6px}
+  input{
+    width:100%;font-family:inherit;font-size:16px;color:var(--cream);
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  }
+  input:focus{outline:none;border-color:rgba(0,210,255,.65);background:rgba(0,210,255,.06)}
+  button{
+    font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;border:0;border-radius:999px;
+    padding:12px 22px;background:linear-gradient(135deg,var(--cyan),#1e8bff 55%,#7b5cff);color:#04061a;
+    margin-top:18px;transition:transform .15s ease,opacity .2s;
+  }
+  button:hover{transform:translateY(-1px)}
+  button[disabled]{opacity:.55;cursor:default;transform:none}
+  button.ghost{background:rgba(255,255,255,.07);color:var(--cream);border:1px solid var(--line);margin:0}
+  .msg{font-size:14px;font-weight:600;margin-top:12px;min-height:20px}
+  .msg.err{color:var(--red)}
+  .msg.ok{color:#8df0b6}
+  .hidden{display:none!important}
+
+  /* dashboard */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .top .who{font-size:13.5px;color:var(--muted)}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;
+    padding:9px 18px;font-weight:700;font-size:15px;color:#cfd6ee;cursor:pointer;position:relative;
+  }
+  .tab.on{background:rgba(0,210,255,.14);border-color:rgba(0,210,255,.5);color:#9fe9ff}
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    padding:0 6px;margin-inline-start:7px;border-radius:999px;background:#ff4d5e;color:#fff;
+    font-size:12.5px;font-weight:800;
+  }
+  .badge.zero{display:none}
+  .item{
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;
+  }
+  .item.new{border-color:rgba(0,210,255,.45);background:rgba(0,210,255,.06)}
+  .item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .item-name{font-weight:800;font-size:17px;color:#fff}
+  .item-time{font-size:12.5px;color:#6f7793}
+  .item-meta{font-size:14px;color:#b9c1da;margin-top:4px}
+  .item-note{
+    font-size:14.5px;color:#dfe4f5;background:rgba(0,0,0,.22);border-radius:10px;
+    padding:10px 12px;margin-top:10px;white-space:pre-wrap;word-break:break-word;
+  }
+  .item-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .wa{
+    display:inline-flex;align-items:center;gap:6px;background:rgba(37,211,102,.14);
+    border:1px solid rgba(37,211,102,.45);color:#8df0b6;border-radius:999px;padding:7px 14px;
+    font-size:14px;font-weight:700;text-decoration:none;
+  }
+  .st{
+    background:rgba(255,255,255,.07);border:1px solid var(--line);color:#cfd6ee;border-radius:999px;
+    padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;
+  }
+  .st.done{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.4);color:#8df0b6}
+  .empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:15px}
+  .toast{
+    position:fixed;inset-block-start:18px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;
+    background:linear-gradient(135deg,#00d2ff,#7b5cff);color:#04061a;font-weight:800;
+    padding:12px 22px;border-radius:999px;box-shadow:0 18px 40px rgba(0,0,0,.5);
+    transform:translateY(-140%);transition:transform .3s ease;z-index:99;
+  }
+  .toast.on{transform:translateY(0)}
+  .foot{margin-top:22px;text-align:center;font-size:12.5px;color:#5b6280}
+  .foot a{color:#8fe8ff}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="brand">
+    <span class="logo-chip"><img src="img/plus-logo.png" alt="Plus Digital"></span>
+    <b>لوحة بلس ديجيتال</b>
+  </div>
+
+  <!-- ============ setup ============ -->
+  <section class="card hidden" id="setupView">
+    <h1>تجهيز اللوحة لأول مرة</h1>
+    <p class="sub">اكتب كود التنشيط اللي وصلك، واختار كلمة سر للمدير. الكود ده بيتشال بعد أول استخدام.</p>
+    <label for="setupCode">كود التنشيط</label>
+    <input id="setupCode" type="text" autocomplete="off" placeholder="PD7K4M">
+    <label for="setupPass">كلمة السر الجديدة (٦ حروف على الأقل)</label>
+    <input id="setupPass" type="password" autocomplete="new-password">
+    <label for="setupPass2">تأكيد كلمة السر</label>
+    <input id="setupPass2" type="password" autocomplete="new-password">
+    <button id="setupBtn" type="button">فعّل اللوحة</button>
+    <p class="msg" id="setupMsg"></p>
+  </section>
+
+  <!-- ============ login ============ -->
+  <section class="card hidden" id="loginView">
+    <h1>دخول المدير</h1>
+    <p class="sub">كلمة السر اللي حددتها أول مرة.</p>
+    <label for="loginPass">كلمة السر</label>
+    <input id="loginPass" type="password" autocomplete="current-password">
+    <button id="loginBtn" type="button">دخول</button>
+    <p class="msg" id="loginMsg"></p>
+  </section>
+
+  <!-- ============ dashboard ============ -->
+  <section class="hidden" id="dashView">
+    <div class="top">
+      <div>
+        <h1>الطلبات</h1>
+        <div class="who" id="who">بيتحدّث أوتوماتيك كل ٢٠ ثانية</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="ghost" id="refreshBtn" type="button">تحديث</button>
+        <button class="ghost" id="notifyBtn" type="button">تشغيل الإشعارات</button>
+        <button class="ghost" id="logoutBtn" type="button">خروج</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on" id="tabAgent" role="button" tabindex="0">طلبات الوكلاء<span class="badge zero" id="badgeAgent">0</span></div>
+      <div class="tab" id="tabSystem" role="button" tabindex="0">طلبات السستم<span class="badge zero" id="badgeSystem">0</span></div>
+    </div>
+
+    <div id="list"></div>
+    <div class="foot">Plus Digital — لوحة داخلية. <a href="index.html">الموقع</a></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var URL_BASE = "https://rvsjckagzjismlrhveso.supabase.co";
+  var KEY = "sb_publishable_hB_Df_Z8Rm5HhSyVLEFDGQ__EZ8Gbg7";
+  var PASS_KEY = "pd_admin_pass";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { pass: null, tab: "agent", data: { agents: [], systems: [] }, seen: {}, timer: null, firstLoad: true };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function rpc(fn, body) {
+    return fetch(URL_BASE + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": KEY, "Authorization": "Bearer " + KEY },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); });
+  }
+  function when(iso) {
+    try {
+      return new Date(iso).toLocaleString("ar-EG", { timeZone: "Africa/Cairo", dateStyle: "short", timeStyle: "short" });
+    } catch (e) { return iso || ""; }
+  }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("on"); }, 3200);
+  }
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.5);
+    } catch (e) {}
+  }
+  function show(which) {
+    ["setupView", "loginView", "dashView"].forEach(function (id) { $(id).classList.add("hidden"); });
+    $(which).classList.remove("hidden");
+  }
+
+  /* ---------- setup ---------- */
+  $("setupBtn").addEventListener("click", function () {
+    var code = $("setupCode").value.trim();
+    var p1 = $("setupPass").value, p2 = $("setupPass2").value;
+    var m = $("setupMsg");
+    m.className = "msg err"; m.textContent = "";
+    if (p1.length < 6) { m.textContent = "كلمة السر لازم ٦ حروف على الأقل."; return; }
+    if (p1 !== p2) { m.textContent = "كلمتين السر مش زي بعض."; return; }
+    $("setupBtn").disabled = true;
+    rpc("pd_init", { code: code, newpass: p1 }).then(function (r) {
+      $("setupBtn").disabled = false;
+      if (r && r.ok) {
+        state.pass = p1;
+        try { localStorage.setItem(PASS_KEY, p1); } catch (e) {}
+        enter();
+      } else if (r && r.error === "already") {
+        m.className = "msg err";
+        m.textContent = "اللوحة اتفعّلت قبل كده — استخدم كلمة السر.";
+        show("loginView");
+      } else if (r && r.error === "code") {
+        m.textContent = "كود التنشيط مش صح.";
+      } else {
+        m.textContent = "حصلت مشكلة، جرّب تاني.";
+      }
+    }).catch(function () { $("setupBtn").disabled = false; m.textContent = "مش قادر أوصل للسيرفر."; });
+  });
+
+  /* ---------- login ---------- */
+  function doLogin() {
+    var p = $("loginPass").value;
+    var m = $("loginMsg");
+    m.className = "msg err"; m.textContent = "";
+    if (!p) return;
+    $("loginBtn").disabled = true;
+    rpc("pd_admin", { pass: p }).then(function (r) {
+      $("loginBtn").disabled = false;
+      if (r && r.ok) {
+        state.pass = p;
+        try { localStorage.setItem(PASS_KEY, p); } catch (e) {}
+        enter();
+      } else {
+        m.textContent = "كلمة السر غلط.";
+      }
+    }).catch(function () { $("loginBtn").disabled = false; m.textContent = "مش قادر أوصل للسيرفر."; });
+  }
+  $("loginBtn").addEventListener("click", doLogin);
+  $("loginPass").addEventListener("keydown", function (e) { if (e.key === "Enter") doLogin(); });
+
+  /* ---------- dashboard ---------- */
+  function enter() {
+    show("dashView");
+    load(true);
+    clearInterval(state.timer);
+    state.timer = setInterval(function () { load(false); }, 20000);
+  }
+
+  function load(first) {
+    if (!state.pass) return;
+    rpc("pd_admin", { pass: state.pass }).then(function (r) {
+      if (!r || !r.ok) {
+        if (r && r.error === "pass") { logout(true); }
+        return;
+      }
+      var agents = r.agents || [], systems = r.systems || [];
+      var fresh = [];
+      [["agent", agents], ["system", systems]].forEach(function (pair) {
+        pair[1].forEach(function (it) {
+          if (it.status === "new" && !state.seen[it.id]) {
+            state.seen[it.id] = true;
+            if (!state.firstLoad) fresh.push(it);
+          } else {
+            state.seen[it.id] = true;
+          }
+        });
+      });
+      state.data = { agents: agents, systems: systems };
+      render();
+      if (first) state.firstLoad = false;
+      if (fresh.length) {
+        var names = fresh.map(function (x) { return x.name; }).slice(0, 3).join("، ");
+        toast("طلب جديد: " + names);
+        beep();
+        if (window.Notification && Notification.permission === "granted") {
+          try { new Notification("بلس ديجيتال — طلب جديد", { body: names, icon: "img/plus-logo.png" }); } catch (e) {}
+        }
+      }
+    }).catch(function () {});
+  }
+
+  function render() {
+    var list = state.tab === "agent" ? state.data.agents : state.data.systems;
+    var newA = state.data.agents.filter(function (x) { return x.status === "new"; }).length;
+    var newS = state.data.systems.filter(function (x) { return x.status === "new"; }).length;
+    setBadge("badgeAgent", newA);
+    setBadge("badgeSystem", newS);
+    $("tabAgent").classList.toggle("on", state.tab === "agent");
+    $("tabSystem").classList.toggle("on", state.tab === "system");
+
+    if (!list.length) {
+      $("list").innerHTML = '<div class="empty">مفيش طلبات هنا لحد الآن.</div>';
+      return;
+    }
+    $("list").innerHTML = list.map(function (it) {
+      var meta = state.tab === "agent"
+        ? [it.city, it.clients ? "يقدر يجيب: " + it.clients : ""].filter(Boolean).join(" · ")
+        : [it.business, it.kind].filter(Boolean).join(" · ");
+      var phone = String(it.phone || "");
+      var wa = "https://wa.me/" + phone.replace(/\D/g, "").replace(/^0+/, "20");
+      return '<div class="item ' + (it.status === "new" ? "new" : "") + '">' +
+        '<div class="item-head"><span class="item-name">' + esc(it.name) + '</span>' +
+        '<span class="item-time">' + esc(when(it.created_at)) + '</span></div>' +
+        (meta ? '<div class="item-meta">' + esc(meta) + '</div>' : "") +
+        (it.note ? '<div class="item-note">' + esc(it.note) + '</div>' : "") +
+        '<div class="item-foot">' +
+        '<a class="wa" href="' + wa + '" target="_blank" rel="noopener">واتساب ' + esc(phone) + '</a>' +
+        '<button class="st ' + (it.status === "done" ? "done" : "") + '" data-id="' + esc(it.id) + '" data-st="' +
+        (it.status === "done" ? "new" : "done") + '">' + (it.status === "done" ? "تم التواصل ✓" : "علّمه كتم التواصل") + '</button>' +
+        '</div></div>';
+    }).join("");
+    Array.prototype.forEach.call($("list").querySelectorAll(".st"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-id"), st = b.getAttribute("data-st");
+        b.disabled = true;
+        rpc("pd_set_status", { pass: state.pass, kind: state.tab, rid: id, st: st }).then(function () {
+          b.disabled = false;
+          load(false);
+        }).catch(function () { b.disabled = false; });
+      });
+    });
+  }
+  function setBadge(id, n) {
+    var el = $(id);
+    el.textContent = n;
+    el.classList.toggle("zero", !n);
+  }
+
+  function logout(silent) {
+    clearInterval(state.timer);
+    state.pass = null;
+    state.firstLoad = true;
+    state.seen = {};
+    try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+    show("loginView");
+    if (!silent) { $("loginPass").value = ""; }
+    $("loginMsg").textContent = silent ? "الجلسة انتهت، ادخل تاني." : "";
+  }
+
+  $("logoutBtn").addEventListener("click", function () { logout(false); });
+  $("refreshBtn").addEventListener("click", function () { load(false); });
+  $("tabAgent").addEventListener("click", function () { state.tab = "agent"; render(); });
+  $("tabSystem").addEventListener("click", function () { state.tab = "system"; render(); });
+  $("notifyBtn").addEventListener("click", function () {
+    if (!window.Notification) { toast("المتصفح مش بيدعم الإشعارات"); return; }
+    Notification.requestPermission().then(function (p) {
+      toast(p === "granted" ? "الإشعارات اتفعّلت ✓" : "الإشعارات مرفوضة من المتصفح");
+    });
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && state.pass) load(false);
+  });
+
+  /* ---------- boot ---------- */
+  rpc("pd_status", {}).then(function (r) {
+    if (r && r.ok && !r.initialized) { show("setupView"); return; }
+    var saved = null;
+    try { saved = localStorage.getItem(PASS_KEY); } catch (e) {}
+    if (saved) {
+      rpc("pd_admin", { pass: saved }).then(function (a) {
+        if (a && a.ok) { state.pass = saved; enter(); } else { show("loginView"); }
+      }).catch(function () { show("loginView"); });
+    } else {
+      show("loginView");
+    }
+  }).catch(function () { show("loginView"); });
+})();
+</script>
+</body>
+</html>

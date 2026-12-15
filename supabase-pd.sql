@@ -1,0 +1,154 @@
+-- ============================================================
+--  Plus Digital — طلبات الوكلاء وطلبات الأنظمة
+--  شغّل الملف ده مرة واحدة من SQL Editor في Supabase.
+--  الجداول مقفولة بالكامل (RLS بدون policies) — كل الوصول عبر الدوال.
+-- ============================================================
+
+create extension if not exists pgcrypto;
+
+-- ---------- الجداول ----------
+create table if not exists public.pd_settings (
+  key text primary key,
+  value text
+);
+
+create table if not exists public.pd_agent_requests (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null,
+  phone text not null,
+  city text,
+  clients text,
+  note text,
+  status text not null default 'new'
+);
+
+create table if not exists public.pd_system_requests (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null,
+  phone text not null,
+  business text,
+  kind text,
+  note text,
+  status text not null default 'new'
+);
+
+create index if not exists pd_agents_time_idx on public.pd_agent_requests (created_at desc);
+create index if not exists pd_systems_time_idx on public.pd_system_requests (created_at desc);
+
+alter table public.pd_settings enable row level security;
+alter table public.pd_agent_requests enable row level security;
+alter table public.pd_system_requests enable row level security;
+
+-- مفيش أي policy: مفيش قراءة ولا كتابة مباشرة من الموقع.
+
+-- ---------- حالة اللوحة ----------
+create or replace function public.pd_status()
+returns jsonb language sql security definer set search_path = public as $$
+  select jsonb_build_object('ok', true,
+    'initialized', exists(select 1 from pd_settings where key = 'pass_hash'));
+$$;
+
+-- ---------- أول مرة: كود التنشيط + كلمة سر المدير ----------
+create or replace function public.pd_init(code text, newpass text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  if exists(select 1 from pd_settings where key = 'pass_hash') then
+    return jsonb_build_object('ok', false, 'error', 'already');
+  end if;
+  if coalesce(code, '') = '' or code <> coalesce((select value from pd_settings where key = 'activation_code'), '') then
+    return jsonb_build_object('ok', false, 'error', 'code');
+  end if;
+  if length(coalesce(newpass, '')) < 6 then
+    return jsonb_build_object('ok', false, 'error', 'short');
+  end if;
+  insert into pd_settings(key, value) values ('pass_hash', crypt(newpass, gen_salt('bf')))
+    on conflict (key) do update set value = excluded.value;
+  delete from pd_settings where key = 'activation_code';
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- ---------- الدخول وقراءة الطلبات ----------
+create or replace function public.pd_admin(pass text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare h text;
+begin
+  select value into h from pd_settings where key = 'pass_hash';
+  if h is null or crypt(coalesce(pass, ''), h) <> h then
+    return jsonb_build_object('ok', false, 'error', 'pass');
+  end if;
+  return jsonb_build_object('ok', true,
+    'agents', coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from pd_agent_requests x), '[]'::jsonb),
+    'systems', coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from pd_system_requests x), '[]'::jsonb));
+end $$;
+
+-- ---------- تغيير حالة الطلب ----------
+create or replace function public.pd_set_status(pass text, kind text, rid uuid, st text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare h text;
+begin
+  select value into h from pd_settings where key = 'pass_hash';
+  if h is null or crypt(coalesce(pass, ''), h) <> h then
+    return jsonb_build_object('ok', false, 'error', 'pass');
+  end if;
+  if st not in ('new', 'done') then
+    return jsonb_build_object('ok', false, 'error', 'status');
+  end if;
+  if kind = 'agent' then
+    update pd_agent_requests set status = st where id = rid;
+  elsif kind = 'system' then
+    update pd_system_requests set status = st where id = rid;
+  else
+    return jsonb_build_object('ok', false, 'error', 'kind');
+  end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- ---------- استقبال طلب وكيل من الموقع ----------
+create or replace function public.pd_submit_agent(p jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_name text := trim(coalesce(p->>'name', ''));
+        v_phone text := trim(coalesce(p->>'phone', ''));
+        v_digits text := regexp_replace(coalesce(p->>'phone', ''), '\D', '', 'g');
+begin
+  if length(v_name) < 2 then return jsonb_build_object('ok', false, 'error', 'name'); end if;
+  if length(v_digits) < 8 then return jsonb_build_object('ok', false, 'error', 'phone'); end if;
+  if (select count(*) from pd_agent_requests where created_at > now() - interval '10 minutes') > 25 then
+    return jsonb_build_object('ok', false, 'error', 'rate');
+  end if;
+  insert into pd_agent_requests(name, phone, city, clients, note)
+  values (left(v_name, 80), left(v_phone, 25), left(coalesce(p->>'city', ''), 80),
+          left(coalesce(p->>'clients', ''), 80), left(coalesce(p->>'note', ''), 1000));
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- ---------- استقبال طلب نظام من الموقع ----------
+create or replace function public.pd_submit_system(p jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_name text := trim(coalesce(p->>'name', ''));
+        v_phone text := trim(coalesce(p->>'phone', ''));
+        v_digits text := regexp_replace(coalesce(p->>'phone', ''), '\D', '', 'g');
+begin
+  if length(v_name) < 2 then return jsonb_build_object('ok', false, 'error', 'name'); end if;
+  if length(v_digits) < 8 then return jsonb_build_object('ok', false, 'error', 'phone'); end if;
+  if (select count(*) from pd_system_requests where created_at > now() - interval '10 minutes') > 25 then
+    return jsonb_build_object('ok', false, 'error', 'rate');
+  end if;
+  insert into pd_system_requests(name, phone, business, kind, note)
+  values (left(v_name, 80), left(v_phone, 25), left(coalesce(p->>'business', ''), 80),
+          left(coalesce(p->>'kind', ''), 80), left(coalesce(p->>'note', ''), 1000));
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- ---------- الصلاحيات ----------
+grant execute on function public.pd_status() to anon, authenticated;
+grant execute on function public.pd_init(text, text) to anon, authenticated;
+grant execute on function public.pd_admin(text) to anon, authenticated;
+grant execute on function public.pd_set_status(text, text, uuid, text) to anon, authenticated;
+grant execute on function public.pd_submit_agent(jsonb) to anon, authenticated;
+grant execute on function public.pd_submit_system(jsonb) to anon, authenticated;
+
+-- ---------- كود التنشيط (يتشال أوتوماتيك أول ما تحدد كلمة السر) ----------
+insert into public.pd_settings(key, value) values ('activation_code', 'PD7K4M')
+  on conflict (key) do nothing;

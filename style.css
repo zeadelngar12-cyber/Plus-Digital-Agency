@@ -1,498 +1,291 @@
-/* ===( CODE AASHU )=== */
-@font-face {
-    font-family:"Jost-Regular";
-    src: url("font/Jost-Regular.ttf");
-}
-@font-face {
-    font-family:"Jost-Medium";
-    src: url("font/Jost-Medium.ttf");
-}
-@font-face {
-    font-family:"Jost-SemiBold";
-    src: url("font/Jost-SemiBold.ttf");
-}
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-header{
-    width: 100%;
-    padding: 20px 100px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: fixed;
-    top: 0;
-    left: 0;
-}
-.logo img{
-    width: 130px;
-    object-fit: contain;
-}
-.hero-section{
-    width: 100%;
-    height: 100vh;
-    background-image: url("img/background.jpg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: bottom;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    z-index: -1;
-}
-.menu,.close{
-    display: none;
-}
-.nav ul{
-    list-style: none;
-    display: flex;
-    align-items: center;
-}
-.nav ul li{
-    font-family:"Jost-Medium";
-    font-weight: 500;
-    font-size: 20px;
-    color: #fff;
-    text-transform: capitalize;
-    margin-left: 50px;
-    cursor: pointer;
-    position: relative;
-}
-.nav ul li::after{
-    content: '';
-    position: absolute;
-    top: -7px;
-    left: -4px;
-    border-bottom-right-radius: 30px;
-    border-top-left-radius: 30px;
-    background: linear-gradient(45deg, #2e38b3,#104064);
-    width: 0px;
-    height: 0px;
-    z-index: -1;
-    transition: .5;
-}
-.nav ul li:hover::after{
-    width: 40px;
-    height: 35px;
-}
-.hero-section h1{
-    font-family:"Jost-SemiBold";
-    font-weight: 600;
-    font-size: 75px;
-    line-height: 95px;
-    color: #fff;
-    width: 530px;
-    padding-bottom: 15px;
-    text-transform: capitalize;
-    position: relative;
-}
-.hero-section h1::after{
-    content: '';
-    position: absolute;
-    top: -41px;
-    right: 0px;
-    background-image: url("img/object.png");
-    background-repeat: no-repeat;
-    width: 165px;
-    height: 180px;
-}
-.hero-section p{
-    font-family:"Jost-Regular";
-    font-weight: 400;
-    font-size: 20px;
-    color: #fff;
-}
-.hero-img img{
-    height: 630px;
-    margin-top: 90px;
-    object-fit: contain;
-    animation: move 3s infinite alternate;
-}
-@keyframes move {
-    0%{
-        transform: translateY(10px);
-    }
-    100%{
-        transform: translateY(-10px);
-    }
+/* ============================================================
+   Plus Digital — site styles
+   ============================================================ */
+:root{
+  --ink:#05061c;
+  --ink-2:#080a26;
+  --ink-3:#0d1033;
+  --card:rgba(255,255,255,.045);
+  --card-2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.11);
+  --cyan:#00d2ff;
+  --violet:#7b5cff;
+  --mint:#39ff9e;
+  --cream:#f5f2ea;
+  --muted:#a3aac4;
+  --radius:18px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --wrap:1160px;
 }
 
-/* responsive */
+*{margin:0;padding:0;box-sizing:border-box}
 
-/* laptop responsive- keep ur browser size in 1300px */
-@media screen and (max-width:1440px){
-    .logo img{
-        width: 100px;
-    }
-    .nav ul li{
-        font-size: 18px;
-    }
-    .hero-img img{
-        height: 420px;
-    }
-    .hero-section h1{
-        font-size: 60px;
-        line-height: 75px;
-        width: 460px;
-    }
-    .hero-section h1::after{
-        top: -58px;
-        right: 24px;
-    }
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:"Cairo","Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
+body.en{font-family:"Jost","Cairo",system-ui,sans-serif}
 
-/* small size laptop responsive - keep ur browser size in 1024px */
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3;font-weight:800;letter-spacing:-.2px}
+h2{font-size:clamp(26px,3.4vw,40px)}
+h3{font-size:20px}
+p{color:var(--muted)}
+.muted{color:#6f7793;font-size:14px}
 
-@media screen and (max-width:1200px){
-    .logo img{
-        width: 80px;
-    }
-    .nav ul li{
-        font-size: 16px;
-    }
-    .hero-img img{
-        height: 360px;
-    }
-    .hero-section h1{
-        font-size: 50px;
-        line-height: 65px;
-        width: 387px;
-    }
-    .hero-section h1::after{
-        top: -65px;
-        right: 10px;
-    }
-    .hero-section p{
-        font-size: 18px;
-    }
-    header{
-        padding: 20px 80px;
-    }
-    .hero-section{
-        padding: 0px 80px;
-    }
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:24px}
+.wrap.narrow{max-width:820px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 24px;border-radius:999px;border:1px solid transparent;
+  font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;
+  transition:transform .18s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;
+  white-space:nowrap;
 }
-/* tablet responsive - keep ur browser size in 768px */
-
-@media screen and (max-width:991px){
-    .hero-section{
-        padding: 0px 50px ;
-    }
-    header{
-        padding: 20px 50px ;
-    }
-    .hero-section h1{
-        font-size: 40px;
-        line-height: 60px;
-        width: 320px;
-    }
-    .hero-section h1::after{
-        top: -60px;
-        right: 0px;
-        background-size: contain;
-    }
-    .hero-img img{
-        height: 30ppx;
-    }
-    .hero-section p{
-        font-size: 14px;
-    }
-    .menu{
-        display: block;
-    }
-    .close{
-        display: block;
-        z-index: 99;
-        position: absolute;
-        top: 30px;
-        left: 30px;
-    }
-    .nav.active{
-        right: -300px;
-    }
-    .nav{
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        position: fixed;
-        top: 0;
-        right: 0;
-        height: 100vh;
-        width: 300px;
-        background-color: #07062c;
-        box-shadow: 0 40px 60px rgb(0 0 0 / 10%);
-        transition: .5s ease-in-out;
-    }
-    .nav ul{
-        flex-direction: column;
-    }
-    .nav ul li{
-        margin-left: 0px;
-        padding-bottom: 40px;
-    }
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),#1e8bff 55%,var(--violet));
+  color:#04061a;box-shadow:0 14px 34px rgba(0,210,255,.28);
 }
+.btn-primary:hover{box-shadow:0 18px 44px rgba(0,210,255,.42)}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--cream)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(0,210,255,.5)}
+.btn-wa{
+  background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.45);color:#8df0b6;
+  padding:9px 18px;font-size:15px;
+}
+.btn-wa:hover{background:rgba(37,211,102,.24)}
+.btn.big{padding:16px 28px;font-size:17px}
 
-/* mobile responsive - keep ur browser size in 360px */
+/* ---------- header ---------- */
+.site-header{
+  position:fixed;inset-block-start:0;inset-inline:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:14px clamp(16px,4vw,54px);
+  background:linear-gradient(180deg,rgba(5,6,28,.92),rgba(5,6,28,.55) 70%,transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.logo-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.96);border-radius:14px;padding:6px 12px;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+.logo-chip img{height:34px;width:auto;object-fit:contain}
+.logo-chip.small img{height:26px}
 
-@media screen and (max-width:650px){
-    header{
-        padding: 15px 25px;
-    }
-    .hero-section{
-        padding: 0px 25px;
-        flex-direction: column;
-        row-gap: 25px;
-    }
-    .hero-section h1{
-        font-size: 30px;
-        line-height: 45px;
-        width: 244px;
-        padding-bottom: 5px;
-    }
-    .hero-section h1::after{
-        top: -27px;
-        right: 0px;
-        width: 100px;
-        height: 100px;
-    }
-    .content{
-        margin-top: 100px;
-    }
-    .hero-img img{
-        width: 100%;
-        height: 100%;
-        margin-top: 0px;
-    }
-    .logo img{
-        height: 45px;
-        width: auto;
-    }
+.nav{display:flex;align-items:center;gap:clamp(10px,2vw,26px)}
+.nav a:not(.btn){
+  font-size:16px;font-weight:600;color:#dfe4f5;position:relative;padding:4px 2px;
+}
+.nav a:not(.btn)::after{
+  content:"";position:absolute;inset-block-end:-2px;inset-inline-start:0;
+  height:2px;width:0;border-radius:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .25s ease;
+}
+.nav a:not(.btn):hover::after{width:100%}
+.lang{
+  font-family:inherit;font-weight:700;font-size:14px;color:#cfd6ee;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;transition:background .2s ease;
+}
+.lang:hover{background:rgba(255,255,255,.14)}
+
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.burger span{display:block;width:24px;height:2px;background:var(--cream);border-radius:2px;transition:.25s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:132px 0 60px;overflow:hidden;isolation:isolate}
+.hero-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(1100px 520px at 78% 18%,rgba(0,210,255,.16),transparent 65%),
+    radial-gradient(900px 480px at 12% 8%,rgba(123,92,255,.2),transparent 62%),
+    linear-gradient(180deg,rgba(5,6,28,.55),rgba(5,6,28,.94) 62%,var(--ink)),
+    url("img/background.jpg") center/cover no-repeat;
+}
+.hero-inner{
+  width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:24px;
+  display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(20px,4vw,54px);
+  min-height:min(78vh,700px);
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:700;color:#9fe9ff;letter-spacing:.2px;
+  background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.28);
+  padding:6px 14px;border-radius:999px;margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(30px,4.6vw,56px);font-weight:800;color:#fff;
+  margin-bottom:18px;letter-spacing:-.5px;
+}
+.hero-copy p{font-size:clamp(16px,1.5vw,19px);max-width:34em;margin-bottom:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.hero-points{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px}
+.hero-points li{
+  font-size:15px;color:#c8cfe6;font-weight:600;position:relative;
+  padding-inline-start:22px;
+}
+.hero-points li::before{
+  content:"";position:absolute;inset-inline-start:0;inset-block-start:.62em;
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--mint));
+  box-shadow:0 0 12px rgba(0,210,255,.8);
 }
 
-/* ensure header logo is vertically centered */
-header{
-    display: flex;
-    align-items: center;
+.hero-media{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.hero-media .glow{
+  position:absolute;inset-block-end:6%;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,210,255,.32),rgba(123,92,255,.16) 45%,transparent 70%);
+  filter:blur(18px);z-index:-1;
 }
+.hero-photo{
+  width:min(100%,430px);height:auto;object-fit:contain;
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.code-chip{
+  position:absolute;inset-block-end:8px;inset-inline-end:-4px;
+  display:flex;align-items:center;gap:6px;
+  background:rgba(8,12,30,.88);border:1px solid rgba(0,210,255,.45);
+  border-radius:10px;padding:7px 12px;box-shadow:0 12px 30px rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);
+}
+.code-chip code{font-family:ui-monospace,"Courier New",monospace;font-size:11.5px;color:#7fe6ff;white-space:nowrap}
+.code-chip .dot{width:6px;height:6px;border-radius:50%}
+.code-chip .dot.r{background:#ff5f56}
+.code-chip .dot.y{background:#ffbd2e}
+.code-chip .dot.g{background:#27c93f}
 
-/* keep logo vertically centered and fixed size */
-.logo img{
-    height: 65px;        /* غيرنا الحجم من 45 لـ 65 بكسل ليكون أكبر وأكثر وضوحاً */
-    width: auto;         /* بيحافظ على أبعاد اللوجو مظبوطة من غير تمطيط */
-    object-fit: contain;
-    display: block;
-    transition: all 0.3s ease; /* حركة ناعمة جداً لو غيرت الحجم */
+/* ---------- sections ---------- */
+.section{padding:clamp(56px,7vw,96px) 0;position:relative}
+.section.alt{background:linear-gradient(180deg,var(--ink-2),var(--ink-3))}
+.section-head{max-width:640px;margin-bottom:clamp(28px,4vw,46px)}
+.eyebrow{
+  display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:#7fe6ff;margin-bottom:10px;
 }
-/* تأثير الطفو للصورة الشخصية */
-.hero-img img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    animation: floatEffect 3s ease-in-out infinite;
-}
+.section-head h2{margin-bottom:12px;color:#fff}
+.section-head p{font-size:17px}
 
-@keyframes floatEffect {
-    0% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-15px);
-    }
-    100% {
-        transform: translateY(0px);
-    }
-}
+.grid{display:grid;gap:18px}
+.grid.services{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid.work{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
 
-/* تكبير حجم منطقة الصورة بالكامل في الـ Hero Section */
-.hero-img {
-    width: 45% !important;       /* جعل مساحة الصورة تأخذ تقريباً نصف الشاشة */
-    max-width: 550px !important;  /* رفع الحد الأقصى للمساحة المتاحة */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:transform .22s ease,border-color .22s ease,background .22s ease;
 }
+.card:hover{transform:translateY(-4px);border-color:rgba(0,210,255,.42);background:var(--card-2)}
+.card .ico{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:13px;margin-bottom:16px;
+  background:linear-gradient(140deg,rgba(0,210,255,.18),rgba(123,92,255,.18));
+  border:1px solid rgba(0,210,255,.28);color:#8fe8ff;
+}
+.card .ico svg{width:23px;height:23px}
+.card h3{margin-bottom:8px;color:#fff;font-size:19px}
+.card p{font-size:15.5px;line-height:1.8}
 
-/* تكبير الصورة الشخصية نفسها لتملأ المساحة الجديدة */
-.hero-img img {
-    width: 500% !important;       /* جعل الصورة تفرش بكامل مساحة الحاوية الجديدة */
-    max-width: 700px !important;  /* تحديد أقصى عرض احترافي للصورة */
-    height: auto !important;      /* الحفاظ على أبعاد الصورة دون تمطيط */
-}/* تكبير حجم منطقة الصورة بالكامل في الـ Hero Section */
-.hero-img {
-    max-width: 430px !important;   /* الحجم المثالي المعتمد لـ لقطة الشاشة 79 */
-    width: 100% !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative !important; /* لجعل نافذة الكود والرموز تدور بداخلها */
-    
-    /* رفع المجموعة بالكامل لأعلى للتخلص من الفراغ السفلي */
-    top: -100px !important;        
+/* ---------- work cards ---------- */
+.work-card{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;transition:transform .22s ease,border-color .22s ease,background .22s ease;
+}
+.work-card:hover{transform:translateY(-4px);border-color:rgba(0,210,255,.45);background:var(--card-2)}
+.work-tag{
+  align-self:flex-start;font-size:12.5px;font-weight:700;color:#9fe9ff;
+  background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.26);
+  padding:3px 11px;border-radius:999px;
+}
+.work-card h3{color:#fff;font-size:19px}
+.work-card p{font-size:15px;flex:1}
+.work-link{font-weight:700;font-size:14.5px;color:#8fe8ff;margin-top:4px}
 
-    /* تأثير الطفو السحري للمجموعة بأكملها */
-    animation: mainFloatEffect 4s ease-in-out infinite !important;
+/* ---------- forms ---------- */
+.form{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:16px;
+  box-shadow:var(--shadow);
 }
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:flex;flex-direction:column;gap:7px}
+.form label>span{font-size:14px;font-weight:700;color:#cfd6ee}
+.form input,.form select,.form textarea{
+  font-family:inherit;font-size:16px;color:var(--cream);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;
+  padding:13px 15px;width:100%;transition:border-color .2s ease,background .2s ease;
+}
+.form textarea{resize:vertical;min-height:110px}
+.form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8fe8ff 50%),linear-gradient(135deg,#8fe8ff 50%,transparent 50%);background-position:calc(18px) 22px,calc(24px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+html[dir="ltr"] .form select{background-position:calc(100% - 24px) 22px,calc(100% - 18px) 22px}
+.form input::placeholder,.form textarea::placeholder{color:#6b7391}
+.form input:focus,.form select:focus,.form textarea:focus{
+  outline:none;border-color:rgba(0,210,255,.65);background:rgba(0,210,255,.06);
+}
+.form option{background:var(--ink-3);color:var(--cream)}
+.form .hp{position:absolute;opacity:0;pointer-events:none;height:0;width:0;padding:0;border:0}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}
+.form-msg{font-size:15px;font-weight:600}
+.form-msg.ok{color:#8df0b6}
+.form-msg.err{color:#ff9d9d}
+.form .btn[disabled]{opacity:.6;cursor:default;transform:none}
 
-/* 2. ضبط أبعاد الصورة بداخل الحاوية */
-.hero-img img {
-    width: 750% !important;
-    height: auto !important;
-    object-fit: contain !important;
-    display: block !important;
+/* ---------- contact ---------- */
+.contact{
+  display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;
+  background:linear-gradient(135deg,rgba(0,210,255,.09),rgba(123,92,255,.1));
+  border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,44px);
 }
+.contact h2{margin-bottom:10px;color:#fff}
+.contact-links{display:flex;flex-direction:column;gap:12px;min-width:min(100%,300px)}
+.contact-links .btn{justify-content:center}
 
-/* 3. تصميم نافذة الكود التي تغطي نهاية الجاكيت */
-.code-window {
-    position: absolute !important;
-    bottom: -12px !important;       /* تضبط موضع النافذة لتغطي الحافة تماماً */
-    left: 45% !important;          /* في منتصف نهاية الجاكيت */
-    transform: translateX(-50%) !important;
-    width: 220px !important;
-    background: rgba(13, 17, 23, 0.9) !important; /* خلفية داكنة كغرف الأكواد البرمجية */
-    border: 1.5px solid #00d2ff !important;       /* إطار مضيء بلون النيون الأزرق */
-    border-radius: 8px !important;
-    box-shadow: 0 8px 30px rgba(0, 210, 255, 0.3) !important; /* توهج أزرق */
-    padding: 8px 12px !important;
-    z-index: 20 !important;
-    backdrop-filter: blur(4px) !important;
-    pointer-events: none !important;
-}
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding:34px 0;background:var(--ink)}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-inner p{font-size:14.5px}
 
-/* نقاط التحكم في النافذة (أحمر، أصفر، أخضر) */
-.window-header {
-    display: flex;
-    gap: 5px;
-    margin-bottom: 5px;
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:8px;padding-block-start:12px}
+  .hero-copy{order:1}
+  .hero-media{order:2;margin-top:8px}
+  .hero-copy p{margin-inline:auto}
+  .hero-cta,.hero-points{justify-content:center}
+  .hero-photo{width:min(100%,330px)}
+  .contact{grid-template-columns:1fr}
+  .form .row{grid-template-columns:1fr}
 }
-.window-header .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    display: inline-block;
+@media (max-width:760px){
+  .burger{display:flex}
+  .nav{
+    position:fixed;inset-block:0;inset-inline-end:0;z-index:60;
+    width:min(82vw,320px);flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:22px;padding:32px;background:rgba(7,8,34,.98);
+    border-inline-start:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.5);
+    transform:translateX(-110%);
+    transition:transform .3s ease;
+  }
+  html[dir="ltr"] .nav{transform:translateX(110%)}
+  .nav.open{transform:translateX(0)!important}
+  .nav a:not(.btn){font-size:19px}
+  .hero{padding-top:112px}
+  .code-chip{display:none}
 }
-.window-header .dot.red { background-color: #ff5f56; }
-.window-header .dot.yellow { background-color: #ffbd2e; }
-.window-header .dot.green { background-color: #27c93f; }
-
-/* النص البرمجي داخل النافذة */
-.window-content code {
-    font-family: 'Courier New', Courier, monospace !important;
-    font-size: 11px !important;
-    color: #00d2ff !important;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* 4. تأثيرات الأكواد الطائرة حول الصورة */
-.code-particle {
-    position: absolute !important;
-    font-family: 'Courier New', Courier, monospace !important;
-    font-weight: bold !important;
-    font-size: 12px !important;
-    color: rgba(0, 210, 255, 0.8) !important; /* نيون أزرق */
-    text-shadow: 0 0 8px rgba(0, 210, 255, 0.7) !important;
-    pointer-events: none !important;
-    z-index: 5 !important;
-}
-
-/* تحديد مكان وحركة كل كود طائر بشكل مستقل */
-.code-particle.p1 {
-    top: 15% !important;
-    left: -20px !important;
-    animation: orbitFloat1 5s ease-in-out infinite !important;
-}
-.code-particle.p2 {
-    top: 35% !important;
-    right: -40px !important;
-    color: rgba(255, 0, 127, 0.8) !important; /* نيون وردي جذاب للموازنة */
-    text-shadow: 0 0 8px rgba(255, 0, 127, 0.7) !important;
-    animation: orbitFloat2 6s ease-in-out infinite !important;
-}
-.code-particle.p3 {
-    bottom: 40% !important;
-    left: -50px !important;
-    color: rgba(57, 255, 20, 0.8) !important; /* نيون أخضر */
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.7) !important;
-    animation: orbitFloat1 7s ease-in-out infinite !important;
-}
-.code-particle.p4 {
-    top: 70% !important;
-    right: -10px !important;
-    animation: orbitFloat2 5.5s ease-in-out infinite !important;
-}
-
-/* 5. حركات الأنيميشن والطفو المستقلة */
-
-/* حركة الطفو الرئيسية للصورة مع النافذة */
-@keyframes mainFloatEffect {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-20px); /* ترتفع بنعومة */
-    }
-}
-
-/* الحركة الطائرة الدورانية للأكواد (الاتجاه الأول) */
-@keyframes orbitFloat1 {
-    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-    50% { transform: translate(-12px, -15px) rotate(-10deg); }
-}
-
-/* الحركة الطائرة الدورانية للأكواد (الاتجاه الثاني) */
-@keyframes orbitFloat2 {
-    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-    50% { transform: translate(15px, -12px) rotate(12deg); }
-}.code-particle.p1 {
-    top: 30% !important;
-    left: 20px !important;    /* قربنا وسم الـ div من رأسك من اليسار */
-    animation: orbitFloat1 5s ease-in-out infinite !important;
-}
-
-.code-particle.p2 {
-    top: 35% !important;
-    right: 25px !important;   /* قربنا كود الـ CSS من كتفك اليمين */
-    color: rgba(255, 0, 127, 0.8) !important; 
-    text-shadow: 0 0 8px rgba(255, 0, 127, 0.7) !important;
-    animation: orbitFloat2 6s ease-in-out infinite !important;
-}
-
-.code-particle.p3 {
-    bottom: 35% !important;
-    left: 15px !important;    /* قربنا كود الـ plus ليكون فوق اللابتوب تماماً */
-    color: rgba(57, 255, 20, 0.8) !important; 
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.7) !important;
-    animation: orbitFloat1 7s ease-in-out infinite !important;
-}
-
-.code-particle.p4 {
-    top: 68% !important;
-    right: 45px !important;   /* قربنا وسم الـ img ليكون تحت ذراعك اليمين */
-    animation: orbitFloat2 5.5s ease-in-out infinite !important;
-}
-/* تنسيق وتكبير اللوجو في الهيدر */
-.logo img {
-    height: 90px !important;       /* قمنا بتكبير الارتفاع من 45px لـ 70px ليكون واضحاً وفخماً */
-    width: auto !important;         /* يحافظ على أبعاد اللوجو المظبوطة دون تمطيط */
-    object-fit: contain !important;
-    display: block !important;
-    transition: all 0.3s ease !important; /* تجعل التكبير ناعم جداً عند تمرير الماوس */
-}
-
-/* لمسة جمالية: تكبير اللوجو قليلاً عند مرور الماوس (Hover) */
-.logo img:hover {
-    transform: scale(1.05) !important;
-}/* تصغير حجم العنوان الرئيسي بشكل متناسق */
-.content h1 {
-    font-size: 30px !important;    /* قمنا بتقليل الحجم لـ 42 بكسل ليكون أكثر أناقة */
-    line-height: 1.4 !important;   /* ضبط المسافة الرأسية بين السطور لعدم تداخل الحروف */
-}
-/* تحريك النصوص لليسر وللأعلى لتجنب اللمبة واللابتوب */
-.content {
-    position: relative !important;
-    left: -50px !important;   /* يحرك الكلام بالكامل ناحية اليسار (يقترب من الحافة) */
-    top: -50px !important;    /* يرفع الكلام بالكامل للأعلى قليلاً */
+@media (prefers-reduced-motion:reduce){
+  .hero-photo{animation:none}
+  *{scroll-behavior:auto}
 }
