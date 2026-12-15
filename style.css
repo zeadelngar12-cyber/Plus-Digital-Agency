@@ -66,6 +66,7 @@ p{color:var(--muted)}
 }
 .btn-wa:hover{background:rgba(37,211,102,.24)}
 .btn.big{padding:16px 28px;font-size:17px}
+.btn.big span[dir="ltr"]{font-family:"Jost",ui-monospace,monospace;letter-spacing:.4px}
 
 /* ---------- header ---------- */
 .site-header{
@@ -156,8 +157,9 @@ p{color:var(--muted)}
 }
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 .code-chip{
-  position:absolute;inset-block-end:8px;inset-inline-end:-4px;
-  display:flex;align-items:center;gap:6px;
+  position:absolute;inset-block-end:10px;inset-inline-start:0;
+  display:flex;align-items:center;gap:6px;direction:ltr;
+  max-width:calc(100% - 6px);overflow:hidden;
   background:rgba(8,12,30,.88);border:1px solid rgba(0,210,255,.45);
   border-radius:10px;padding:7px 12px;box-shadow:0 12px 30px rgba(0,0,0,.5);
   backdrop-filter:blur(6px);
