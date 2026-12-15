@@ -314,9 +314,9 @@
       return;
     }
     $("list").innerHTML = list.map(function (it) {
-      var meta = state.tab === "agent"
-        ? [it.city, it.clients ? "يقدر يجيب: " + it.clients : ""].filter(Boolean).join(" · ")
-        : [it.business, it.kind].filter(Boolean).join(" · ");
+      var gov = state.tab === "agent" ? it.city : it.business;
+      var waNo = state.tab === "agent" ? it.clients : it.kind;
+      var meta = [gov ? "المحافظة: " + gov : "", waNo ? "واتساب: " + waNo : ""].filter(Boolean).join(" · ");
       var phone = String(it.phone || "");
       var wa = "https://wa.me/" + phone.replace(/\D/g, "").replace(/^0+/, "20");
       return '<div class="item ' + (it.status === "new" ? "new" : "") + '">' +

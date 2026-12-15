@@ -179,38 +179,56 @@
         <p data-en="Fill this in and we'll message you on WhatsApp with the price and how long it takes.">املا البيانات وهنكلمك على واتساب بالسعر والمدة.</p>
       </div>
 
-      <form class="form" id="systemForm" novalidate>
+            <form class="form" id="systemForm" novalidate>
         <div class="row">
           <label>
-            <span data-en="Your name">اسمك</span>
+            <span data-en="Your name">الاسم</span>
             <input type="text" name="name" autocomplete="name" required maxlength="80">
           </label>
           <label>
-            <span data-en="WhatsApp number">رقم الواتساب</span>
-            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="01xxxxxxxxx">
+            <span data-en="Governorate">المحافظة</span>
+            <select name="gov" required>
+              <option value="" data-en="Choose the governorate">اختار المحافظة</option>
+              <option value="القاهرة" data-en="Cairo">القاهرة</option>
+              <option value="الجيزة" data-en="Giza">الجيزة</option>
+              <option value="الإسكندرية" data-en="Alexandria">الإسكندرية</option>
+              <option value="القليوبية" data-en="Qalyubia">القليوبية</option>
+              <option value="الشرقية" data-en="Sharqia">الشرقية</option>
+              <option value="الدقهلية" data-en="Dakahlia">الدقهلية</option>
+              <option value="البحيرة" data-en="Beheira">البحيرة</option>
+              <option value="المنوفية" data-en="Monufia">المنوفية</option>
+              <option value="الغربية" data-en="Gharbia">الغربية</option>
+              <option value="كفر الشيخ" data-en="Kafr El Sheikh">كفر الشيخ</option>
+              <option value="دمياط" data-en="Damietta">دمياط</option>
+              <option value="بورسعيد" data-en="Port Said">بورسعيد</option>
+              <option value="الإسماعيلية" data-en="Ismailia">الإسماعيلية</option>
+              <option value="السويس" data-en="Suez">السويس</option>
+              <option value="شمال سيناء" data-en="North Sinai">شمال سيناء</option>
+              <option value="جنوب سيناء" data-en="South Sinai">جنوب سيناء</option>
+              <option value="بني سويف" data-en="Beni Suef">بني سويف</option>
+              <option value="الفيوم" data-en="Fayoum">الفيوم</option>
+              <option value="المنيا" data-en="Minya">المنيا</option>
+              <option value="أسيوط" data-en="Asyut">أسيوط</option>
+              <option value="سوهاج" data-en="Sohag">سوهاج</option>
+              <option value="قنا" data-en="Qena">قنا</option>
+              <option value="الأقصر" data-en="Luxor">الأقصر</option>
+              <option value="أسوان" data-en="Aswan">أسوان</option>
+              <option value="البحر الأحمر" data-en="Red Sea">البحر الأحمر</option>
+              <option value="الوادي الجديد" data-en="New Valley">الوادي الجديد</option>
+              <option value="مطروح" data-en="Matrouh">مطروح</option>
+            </select>
           </label>
         </div>
         <div class="row">
           <label>
-            <span data-en="Business name">اسم النشاط</span>
-            <input type="text" name="business" maxlength="80" placeholder="كافيه / مطعم / متجر…">
+            <span data-en="Phone number">رقم التليفون</span>
+            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="01xxxxxxxxx">
           </label>
           <label>
-            <span data-en="What do you need?">محتاج إيه؟</span>
-            <select name="kind">
-              <option value="منيو QR ونظام طلبات" data-en="QR menu &amp; ordering">منيو QR ونظام طلبات</option>
-              <option value="موقع تعريفي" data-en="Business website">موقع تعريفي</option>
-              <option value="متجر / كتالوج منتجات" data-en="Store / catalogue">متجر / كتالوج منتجات</option>
-              <option value="نظام إدارة مخصص" data-en="Custom system">نظام إدارة مخصص</option>
-              <option value="ظهور على جوجل" data-en="Google presence">ظهور على جوجل</option>
-              <option value="مش متأكد" data-en="Not sure yet">مش متأكد</option>
-            </select>
+            <span data-en="WhatsApp number">رقم الواتس</span>
+            <input type="tel" name="wa" inputmode="tel" required maxlength="25" placeholder="01xxxxxxxxx">
           </label>
         </div>
-        <label class="full">
-          <span data-en="Anything else?">أي تفاصيل تحب تضيفها؟</span>
-          <textarea name="note" rows="4" maxlength="1000" placeholder="مثال: عندي منيو 40 صنف وعايز الطلبات توصل على تابلت الكاشير"></textarea>
-        </label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-foot">
           <button class="btn btn-primary" type="submit" data-en="Send the request">ابعت الطلب</button>
@@ -256,36 +274,56 @@
         </ul>
       </div>
 
-      <form class="form" id="agentForm" novalidate>
+            <form class="form" id="agentForm" novalidate>
         <div class="row">
           <label>
-            <span data-en="Your name">اسمك</span>
+            <span data-en="Your name">الاسم</span>
             <input type="text" name="name" autocomplete="name" required maxlength="80">
           </label>
           <label>
-            <span data-en="WhatsApp number">رقم الواتساب</span>
-            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="01xxxxxxxxx">
+            <span data-en="Governorate">المحافظة</span>
+            <select name="gov" required>
+              <option value="" data-en="Choose the governorate">اختار المحافظة</option>
+              <option value="القاهرة" data-en="Cairo">القاهرة</option>
+              <option value="الجيزة" data-en="Giza">الجيزة</option>
+              <option value="الإسكندرية" data-en="Alexandria">الإسكندرية</option>
+              <option value="القليوبية" data-en="Qalyubia">القليوبية</option>
+              <option value="الشرقية" data-en="Sharqia">الشرقية</option>
+              <option value="الدقهلية" data-en="Dakahlia">الدقهلية</option>
+              <option value="البحيرة" data-en="Beheira">البحيرة</option>
+              <option value="المنوفية" data-en="Monufia">المنوفية</option>
+              <option value="الغربية" data-en="Gharbia">الغربية</option>
+              <option value="كفر الشيخ" data-en="Kafr El Sheikh">كفر الشيخ</option>
+              <option value="دمياط" data-en="Damietta">دمياط</option>
+              <option value="بورسعيد" data-en="Port Said">بورسعيد</option>
+              <option value="الإسماعيلية" data-en="Ismailia">الإسماعيلية</option>
+              <option value="السويس" data-en="Suez">السويس</option>
+              <option value="شمال سيناء" data-en="North Sinai">شمال سيناء</option>
+              <option value="جنوب سيناء" data-en="South Sinai">جنوب سيناء</option>
+              <option value="بني سويف" data-en="Beni Suef">بني سويف</option>
+              <option value="الفيوم" data-en="Fayoum">الفيوم</option>
+              <option value="المنيا" data-en="Minya">المنيا</option>
+              <option value="أسيوط" data-en="Asyut">أسيوط</option>
+              <option value="سوهاج" data-en="Sohag">سوهاج</option>
+              <option value="قنا" data-en="Qena">قنا</option>
+              <option value="الأقصر" data-en="Luxor">الأقصر</option>
+              <option value="أسوان" data-en="Aswan">أسوان</option>
+              <option value="البحر الأحمر" data-en="Red Sea">البحر الأحمر</option>
+              <option value="الوادي الجديد" data-en="New Valley">الوادي الجديد</option>
+              <option value="مطروح" data-en="Matrouh">مطروح</option>
+            </select>
           </label>
         </div>
         <div class="row">
           <label>
-            <span data-en="City / area">المحافظة أو المنطقة</span>
-            <input type="text" name="city" maxlength="80" placeholder="الجيزة / القاهرة / …">
+            <span data-en="Phone number">رقم التليفون</span>
+            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required maxlength="25" placeholder="01xxxxxxxxx">
           </label>
           <label>
-            <span data-en="How many clients can you bring?">تقدر تجيب كام عميل؟</span>
-            <select name="clients">
-              <option value="١ لـ ٢" data-en="1 to 2">١ لـ ٢</option>
-              <option value="٣ لـ ٥" data-en="3 to 5">٣ لـ ٥</option>
-              <option value="أكتر من ٥" data-en="More than 5">أكتر من ٥</option>
-              <option value="مش عارف" data-en="Not sure">مش عارف</option>
-            </select>
+            <span data-en="WhatsApp number">رقم الواتس</span>
+            <input type="tel" name="wa" inputmode="tel" required maxlength="25" placeholder="01xxxxxxxxx">
           </label>
         </div>
-        <label class="full">
-          <span data-en="Tell us about yourself">احكيلنا عنك</span>
-          <textarea name="note" rows="4" maxlength="1000" placeholder="بتشتغل إيه؟ عندك علاقات بكافيهات أو محلات؟"></textarea>
-        </label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-foot">
           <button class="btn btn-primary" type="submit" data-en="Send my application">ابعت التقديم</button>

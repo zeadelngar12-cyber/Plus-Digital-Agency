@@ -69,13 +69,13 @@
       ar: {
         sending: "بنبعت…",
         ok: "وصلنا طلبك ✅ هنكلمك على واتساب في أقرب وقت.",
-        bad: "اكتب اسمك ورقم واتساب صح.",
+        bad: "اكتب الاسم والمحافظة ورقم التليفون والواتس صح.",
         fail: "حصلت مشكلة في الإرسال. جرّب تاني أو ابعتلنا على واتساب."
       },
       en: {
         sending: "Sending…",
         ok: "Got it ✅ We'll message you on WhatsApp shortly.",
-        bad: "Please enter your name and a valid WhatsApp number.",
+        bad: "Please fill in your name, governorate, phone and WhatsApp number.",
         fail: "Something went wrong. Try again or message us on WhatsApp."
       }
     }[document.documentElement.lang === "en" ? "en" : "ar"];
@@ -116,7 +116,7 @@
       });
   }
 
-  function wire(formId, fn, msgId) {
+  function wire(formId, fn, msgId, govKey, waKey) {
     var form = document.getElementById(formId);
     var msg = document.getElementById(msgId);
     if (!form || !msg) return;
@@ -125,23 +125,24 @@
       var btn = form.querySelector('button[type="submit"]');
       var f = form.elements;
       if (f.website && f.website.value) { msg.className = "form-msg ok"; msg.textContent = "…"; return; }
-      if (!f.name.value.trim() || digits(f.phone.value).length < 8) {
+      if (!f.name.value.trim() || !f.gov.value || digits(f.phone.value).length < 8 || digits(f.wa.value).length < 8) {
         msg.className = "form-msg err";
         msg.textContent = document.documentElement.lang === "en"
-          ? "Please enter your name and a valid WhatsApp number."
-          : "اكتب اسمك ورقم واتساب صح.";
+          ? "Please fill in your name, governorate, phone and WhatsApp number."
+          : "اكتب الاسم والمحافظة ورقم التليفون والواتس صح.";
         return;
       }
       var payload = { name: f.name.value.trim(), phone: f.phone.value.trim() };
-      ["city", "clients", "business", "kind", "note"].forEach(function (k) {
-        if (f[k]) payload[k] = f[k].value.trim();
-      });
+      payload[govKey] = f.gov.value;          /* المحافظة */
+      payload[waKey] = f.wa.value.trim();     /* رقم الواتس */
       submitRequest(fn, payload, msg, btn);
     });
   }
 
-  wire("systemForm", "pd_submit_system", "systemMsg");
-  wire("agentForm", "pd_submit_agent", "agentMsg");
+  /* المحافظة بتتخزن في business (طلب نظام) / city (تقديم وكيل)
+     ورقم الواتس في kind (طلب نظام) / clients (تقديم وكيل) */
+  wire("systemForm", "pd_submit_system", "systemMsg", "business", "kind");
+  wire("agentForm", "pd_submit_agent", "agentMsg", "city", "clients");
 
   /* ---------------- boot ---------------- */
   collect();
