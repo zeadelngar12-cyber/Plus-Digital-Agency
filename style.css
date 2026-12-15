@@ -245,6 +245,35 @@ html[dir="ltr"] .form select{background-position:calc(100% - 24px) 22px,calc(100
 .form-msg.err{color:#ff9d9d}
 .form .btn[disabled]{opacity:.6;cursor:default;transform:none}
 
+
+/* ---------- agent steps + terms ---------- */
+.steps,.terms{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(20px,3vw,30px);margin-bottom:18px;
+}
+.steps h3,.terms h3{color:#fff;font-size:19px;margin-bottom:14px}
+.steps ol{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.steps li{
+  counter-increment:st;position:relative;padding-inline-start:44px;
+  font-size:15.5px;color:#dfe4f5;line-height:1.8;
+}
+.steps li::before{
+  content:counter(st);position:absolute;inset-inline-start:0;inset-block-start:2px;
+  width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#04061a;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+}
+.terms ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.terms li{
+  position:relative;padding-inline-start:24px;font-size:14.8px;color:#c8cfe6;line-height:1.75;
+}
+.terms li::before{
+  content:"";position:absolute;inset-inline-start:4px;inset-block-start:.62em;
+  width:8px;height:8px;border-radius:50%;background:var(--mint);
+  box-shadow:0 0 10px rgba(57,255,158,.7);
+}
+@media (max-width:760px){ .terms ul{grid-template-columns:1fr} }
+
 /* ---------- contact ---------- */
 .contact{
   display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;
