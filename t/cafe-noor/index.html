@@ -9,7 +9,7 @@
 <style>
   :root{ --ink:#0b1030; --ink2:#1a2350; --cyan:#22d3ee; --blue:#3b82f6; --line:#e6e9f2; --muted:#6b7391; --bg:#f6f7fb; }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;padding-bottom:96px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;padding-bottom:112px}
   a{color:inherit}
   .demobar{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04202b;font-size:13px;font-weight:700;text-align:center;padding:8px 14px}
   .demobar a{color:#04202b;text-decoration:underline}
@@ -18,9 +18,22 @@
   header.hero h1{margin:0;font-size:26px}
   header.hero p{margin:6px 0 0;color:#aab3d4;font-size:14px}
   .wrap{max-width:880px;margin:0 auto;padding:0 14px}
+  .orderbox{max-width:880px;margin:14px auto 0;padding:0 14px}
+  .orderbox .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .orderbox h2{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:700}
+  .modes{display:flex;gap:8px}
+  .modes button{flex:1;border:1px solid var(--line);background:#fbfcfe;color:var(--ink2);padding:11px 10px;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.35}
+  .modes button small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px}
+  .modes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .modes button.on small{color:#b9c2e2}
+  .fields{display:grid;gap:8px;margin-top:10px}
+  .fields input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;width:100%}
+  .fields input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+  .hint{margin:8px 2px 0;font-size:12px;color:var(--muted);line-height:1.6}
   .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
   .tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
   .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tabs button.offers.on{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;border-color:transparent}
   .grid{display:grid;gap:12px;padding:10px 0 24px}
   .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
   .item .txt{flex:1;min-width:0}
@@ -29,13 +42,15 @@
   .item .price{font-weight:800;font-size:15px;white-space:nowrap;color:var(--ink)}
   .item button{border:0;background:var(--ink);color:#fff;border-radius:10px;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
   .item button:active{transform:scale(.95)}
+  .item.deal{background:linear-gradient(180deg,#f2fdff,#fff);border-color:#c9f1fa}
+  .item.deal .price{color:#0e7490}
   .cartbar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px;box-shadow:0 -6px 20px rgba(11,16,48,.08)}
   .cartbar .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px}
   .cartbar .sum{flex:1;font-size:14px;color:var(--muted)}
   .cartbar .sum b{display:block;color:var(--ink);font-size:17px}
   .cartbar .go{border:0;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;font-weight:800;padding:12px 20px;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit}
-  #toast{position:fixed;bottom:104px;inset-inline:0;display:flex;justify-content:center;pointer-events:none}
-  #toast span{background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s}
+  #toast{position:fixed;bottom:120px;inset-inline:0;display:flex;justify-content:center;pointer-events:none;padding:0 14px}
+  #toast span{background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s;text-align:center;max-width:560px}
   #toast span.show{opacity:1;transform:none}
   footer.note{max-width:880px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 </style>
@@ -48,6 +63,18 @@
   <h1>كافيه نور</h1>
   <p>منيو تجريبي على باركود — اختار وصنّف وسيب الباقي علينا</p>
 </header>
+
+<div class="orderbox">
+  <div class="card">
+    <h2>هتطلب إزاي؟</h2>
+    <div class="modes" id="modes">
+      <button data-mode="in" class="on">جوه المكان<small>طلب على الطاولة</small></button>
+      <button data-mode="out">دليفري بره<small>توصيل للعنوان</small></button>
+    </div>
+    <div class="fields" id="fields"></div>
+    <p class="hint" id="modeHint">الطلب بيتبعت للكافيه على الطاولة اللي تكتب رقمها.</p>
+  </div>
+</div>
 
 <div class="wrap">
   <nav class="tabs" id="tabs"></nav>
@@ -68,41 +95,78 @@
 </footer>
 
 <script>
+var CATS = ["عروض", "قهوة ساخنة", "مشروبات باردة", "حلويات", "ساندوتشات"];
+
 var MENU = [
+  /* ---------- عروض ---------- */
+  {cat:"عروض", name:"عرض الفطار", desc:"قهوة ساخنة + كرواسون زبدة + عصير برتقال", price:130, deal:true},
+  {cat:"عروض", name:"عرض الاثنين مع بعض", desc:"٢ قهوة ساخنة (أي نوع) + قطعة حلويات", price:150, deal:true},
+  {cat:"عروض", name:"عرض الشلة", desc:"٤ مشروبات باردة + ٢ ساندوتش + طبق بطاطس", price:340, deal:true},
+  {cat:"عروض", name:"عرض الحلويات", desc:"٣ قطع حلويات مشكلة + ٢ قهوة تركي", price:240, deal:true},
+  {cat:"عروض", name:"عرض الدليفري", desc:"٢ ساندوتش + ٢ عصير فريش، والتوصيل علينا", price:250, deal:true},
+
+  /* ---------- قهوة ساخنة ---------- */
   {cat:"قهوة ساخنة", name:"إسبريسو", desc:"شوت واحد، تحميص غامق", price:45},
+  {cat:"قهوة ساخنة", name:"دوبل إسبريسو", desc:"شوتين، طعم أقوى", price:55},
   {cat:"قهوة ساخنة", name:"أمريكانو", desc:"إسبريسو مع مياه ساخنة", price:50},
   {cat:"قهوة ساخنة", name:"لاتيه", desc:"إسبريسو مع لبن مبخّر", price:65},
   {cat:"قهوة ساخنة", name:"كابتشينو", desc:"رغوة لبن كتير وشوت قهوة", price:65},
-  {cat:"قهوة ساخنة", name:"قهوة تركي", desc:"على الطريقة التركي، سادة أو سكر", price:40},
+  {cat:"قهوة ساخنة", name:"فلات وايت", desc:"قهوة مركزة ولبن قليل", price:70},
   {cat:"قهوة ساخنة", name:"موكا", desc:"شوكولاتة وقهوة ولبن", price:75},
+  {cat:"قهوة ساخنة", name:"قهوة تركي", desc:"على الطريقة التركي، سادة أو سكر", price:40},
+  {cat:"قهوة ساخنة", name:"نسكافيه باللبن", desc:"نسكافيه كريمي بلبن سخن", price:50},
+  {cat:"قهوة ساخنة", name:"شاي", desc:"شاي كشري، سادة أو بلبن", price:25},
+
+  /* ---------- مشروبات باردة ---------- */
   {cat:"مشروبات باردة", name:"آيس لاتيه", desc:"قهوة ولبن على تلج", price:70},
+  {cat:"مشروبات باردة", name:"آيس أمريكانو", desc:"إسبريسو بارد مع تلج", price:60},
   {cat:"مشروبات باردة", name:"آيس سبانيش لاتيه", desc:"لبن مكثف مع إسبريسو", price:80},
   {cat:"مشروبات باردة", name:"فرابيه كراميل", desc:"مخفوق كراميل بالكريمة", price:85},
+  {cat:"مشروبات باردة", name:"ميلك شيك شوكولاتة", desc:"لبن وشوكولاتة وآيس كريم", price:85},
+  {cat:"مشروبات باردة", name:"ميلك شيك فراولة", desc:"فراولة طازة مع لبن", price:85},
   {cat:"مشروبات باردة", name:"عصير برتقال", desc:"برتقال فريش معصور في المحل", price:55},
+  {cat:"مشروبات باردة", name:"عصير مانجو", desc:"مانجو طبيعي باللبن", price:65},
   {cat:"مشروبات باردة", name:"ليمون نعناع", desc:"ليمون طازة ونعناع", price:50},
+  {cat:"مشروبات باردة", name:"مياه معدنية", desc:"زجاجة صغيرة مثلجة", price:15},
+
+  /* ---------- حلويات ---------- */
   {cat:"حلويات", name:"تشيز كيك", desc:"قطعة تشيز كيك بصوص فراولة", price:90},
   {cat:"حلويات", name:"براوني", desc:"براوني شوكولاتة دافية", price:85},
   {cat:"حلويات", name:"كرواسون", desc:"كرواسون زبدة طازة", price:55},
+  {cat:"حلويات", name:"كرواسون شوكولاتة", desc:"محشي شوكولاتة داكنة", price:65},
   {cat:"حلويات", name:"كوكيز", desc:"قطعتين كوكيز شوكولاتة", price:40},
+  {cat:"حلويات", name:"مولتن كيك", desc:"كيكة شوكولاتة سايحة جوه", price:95},
+  {cat:"حلويات", name:"تيراميسو", desc:"طبقات قهوة وماسكاربوني", price:95},
+  {cat:"حلويات", name:"كنافة بالقشطة", desc:"طبق صغير كنافة طازة", price:75},
+  {cat:"حلويات", name:"بان كيك بالعسل", desc:"٣ قطع بان كيك وعسل", price:80},
+
+  /* ---------- ساندوتشات ---------- */
   {cat:"ساندوتشات", name:"كلوب ساندوتش", desc:"فراخ وجبنة وبيض مع بطاطس", price:110},
   {cat:"ساندوتشات", name:"حلومي مشوي", desc:"حلومي وخضار مشوي في خبز بلدي", price:85},
   {cat:"ساندوتشات", name:"تونة", desc:"تونة ومايونيز وخس", price:95},
-  {cat:"ساندوتشات", name:"دجاج مشوي", desc:"صدور فراخ مشوية وصوص ثومية", price:105}
+  {cat:"ساندوتشات", name:"دجاج مشوي", desc:"صدور فراخ مشوية وصوص ثومية", price:105},
+  {cat:"ساندوتشات", name:"بانيه", desc:"بانيه مقرمش مع صوص وباربكيو", price:120},
+  {cat:"ساندوتشات", name:"برجر لحم", desc:"قرص لحم مشوي وجبنة شيدر", price:135},
+  {cat:"ساندوتشات", name:"برجر فراخ", desc:"فراخ مقرمشة وصوص خاص", price:110},
+  {cat:"ساندوتشات", name:"شاورما فراخ", desc:"شاورما مع صوص تومية ومخلل", price:90},
+  {cat:"ساندوتشات", name:"بيض وجبنة", desc:"بيض مقلي مع جبنة رومي", price:70}
 ];
 
-var cats = [];
-MENU.forEach(function(it){ if(cats.indexOf(it.cat) === -1) cats.push(it.cat); });
-var active = cats[0];
+var active = CATS[0];
 var cart = {};
+var mode = "in";
 
 var tabsEl = document.getElementById("tabs");
 var itemsEl = document.getElementById("items");
 var sumEl = document.getElementById("sum");
+var modesEl = document.getElementById("modes");
+var fieldsEl = document.getElementById("fields");
+var hintEl = document.getElementById("modeHint");
 
 function renderTabs(){
   var html = "";
-  cats.forEach(function(c){
-    html += '<button data-cat="' + c + '" class="' + (c === active ? "on" : "") + '">' + c + '</button>';
+  CATS.forEach(function(c){
+    html += '<button data-cat="' + c + '" class="' + (c === active ? "on" : "") + (c === "عروض" ? " offers" : "") + '">' + c + '</button>';
   });
   tabsEl.innerHTML = html;
 }
@@ -110,11 +174,21 @@ function renderItems(){
   var html = "";
   MENU.forEach(function(it, i){
     if(it.cat !== active) return;
-    html += '<div class="item"><div class="txt"><h3>' + it.name + '</h3><p>' + it.desc + '</p></div>' +
+    html += '<div class="item' + (it.deal ? " deal" : "") + '"><div class="txt"><h3>' + it.name + '</h3><p>' + it.desc + '</p></div>' +
             '<div class="price">' + it.price + ' ج</div>' +
             '<button data-i="' + i + '" aria-label="أضف">+</button></div>';
   });
   itemsEl.innerHTML = html;
+}
+function renderFields(){
+  if(mode === "in"){
+    fieldsEl.innerHTML = '<input id="tableNo" inputmode="numeric" placeholder="رقم الطاولة (اختياري)">';
+    hintEl.textContent = "الطلب بيتبعت للكافيه على الطاولة اللي تكتب رقمها.";
+  }else{
+    fieldsEl.innerHTML = '<input id="addr" placeholder="العنوان بالتفصيل">' +
+                         '<input id="phone" inputmode="tel" placeholder="رقم التليفون (مطلوب للدليفري)">';
+    hintEl.textContent = "الدليفري بره الكافيه — اكتب العنوان ورقم التليفون والطلب يوصلك.";
+  }
 }
 function renderCart(){
   var n = 0, total = 0;
@@ -125,7 +199,7 @@ function toast(msg){
   var t = document.getElementById("toastTxt");
   t.textContent = msg; t.className = "show";
   clearTimeout(window._tt);
-  window._tt = setTimeout(function(){ t.className = ""; }, 2200);
+  window._tt = setTimeout(function(){ t.className = ""; }, 2600);
 }
 
 tabsEl.addEventListener("click", function(e){
@@ -142,13 +216,31 @@ itemsEl.addEventListener("click", function(e){
   renderCart();
   toast("اتضاف: " + MENU[i].name);
 });
+modesEl.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-mode]");
+  if(!b) return;
+  mode = b.getAttribute("data-mode");
+  Array.prototype.forEach.call(modesEl.querySelectorAll("button"), function(x){
+    x.classList.toggle("on", x === b);
+  });
+  renderFields();
+});
 document.getElementById("go").addEventListener("click", function(){
   var n = Object.keys(cart).length;
   if(!n){ toast("السلة فاضية — اضغط + على أي صنف"); return; }
-  toast("دي نسخة تجريبية — الطلب مش بيتبعت فعلاً");
+  var where = "";
+  if(mode === "in"){
+    var t = document.getElementById("tableNo");
+    where = "جوه المكان" + (t && t.value.trim() ? " — طاولة " + t.value.trim() : "");
+  }else{
+    var addr = document.getElementById("addr"), ph = document.getElementById("phone");
+    if(!ph || !ph.value.trim()){ toast("اكتب رقم التليفون عشان الدليفري"); return; }
+    where = "دليفري بره" + (addr && addr.value.trim() ? " — " + addr.value.trim() : "");
+  }
+  toast("دي نسخة تجريبية — طلب " + where + " مش بيتبعت فعلاً");
 });
 
-renderTabs(); renderItems(); renderCart();
+renderTabs(); renderItems(); renderCart(); renderFields();
 </script>
 </body>
 </html>
