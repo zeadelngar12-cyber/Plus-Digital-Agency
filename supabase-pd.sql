@@ -45,14 +45,14 @@ alter table public.pd_system_requests enable row level security;
 
 -- ---------- حالة اللوحة ----------
 create or replace function public.pd_status()
-returns jsonb language sql security definer set search_path = public as $$
+returns jsonb language sql security definer set search_path = public, extensions as $$
   select jsonb_build_object('ok', true,
     'initialized', exists(select 1 from pd_settings where key = 'pass_hash'));
 $$;
 
 -- ---------- أول مرة: كود التنشيط + كلمة سر المدير ----------
 create or replace function public.pd_init(code text, newpass text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 begin
   if exists(select 1 from pd_settings where key = 'pass_hash') then
     return jsonb_build_object('ok', false, 'error', 'already');
@@ -63,7 +63,7 @@ begin
   if length(coalesce(newpass, '')) < 6 then
     return jsonb_build_object('ok', false, 'error', 'short');
   end if;
-  insert into pd_settings(key, value) values ('pass_hash', crypt(newpass, gen_salt('bf')))
+  insert into pd_settings(key, value) values ('pass_hash', extensions.crypt(newpass, extensions.gen_salt('bf')))
     on conflict (key) do update set value = excluded.value;
   delete from pd_settings where key = 'activation_code';
   return jsonb_build_object('ok', true);
@@ -71,11 +71,11 @@ end $$;
 
 -- ---------- الدخول وقراءة الطلبات ----------
 create or replace function public.pd_admin(pass text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare h text;
 begin
   select value into h from pd_settings where key = 'pass_hash';
-  if h is null or crypt(coalesce(pass, ''), h) <> h then
+  if h is null or extensions.crypt(coalesce(pass, ''), h) <> h then
     return jsonb_build_object('ok', false, 'error', 'pass');
   end if;
   return jsonb_build_object('ok', true,
@@ -85,11 +85,11 @@ end $$;
 
 -- ---------- تغيير حالة الطلب ----------
 create or replace function public.pd_set_status(pass text, kind text, rid uuid, st text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare h text;
 begin
   select value into h from pd_settings where key = 'pass_hash';
-  if h is null or crypt(coalesce(pass, ''), h) <> h then
+  if h is null or extensions.crypt(coalesce(pass, ''), h) <> h then
     return jsonb_build_object('ok', false, 'error', 'pass');
   end if;
   if st not in ('new', 'done') then
@@ -107,7 +107,7 @@ end $$;
 
 -- ---------- استقبال طلب وكيل من الموقع ----------
 create or replace function public.pd_submit_agent(p jsonb)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare v_name text := trim(coalesce(p->>'name', ''));
         v_phone text := trim(coalesce(p->>'phone', ''));
         v_digits text := regexp_replace(coalesce(p->>'phone', ''), '\D', '', 'g');
@@ -125,7 +125,7 @@ end $$;
 
 -- ---------- استقبال طلب نظام من الموقع ----------
 create or replace function public.pd_submit_system(p jsonb)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare v_name text := trim(coalesce(p->>'name', ''));
         v_phone text := trim(coalesce(p->>'phone', ''));
         v_digits text := regexp_replace(coalesce(p->>'phone', ''), '\D', '', 'g');
