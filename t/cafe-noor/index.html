@@ -9,31 +9,48 @@
 <style>
   :root{ --ink:#0b1030; --ink2:#1a2350; --cyan:#22d3ee; --blue:#3b82f6; --line:#e6e9f2; --muted:#6b7391; --bg:#f6f7fb; }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;padding-bottom:112px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;padding-bottom:150px}
   a{color:inherit}
-  .demobar{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04202b;font-size:13px;font-weight:700;text-align:center;padding:8px 14px}
+  .demobar{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04202b;font-size:12px;font-weight:700;text-align:center;padding:7px 12px}
   .demobar a{color:#04202b;text-decoration:underline}
-  header.hero{background:var(--ink);color:#fff;padding:28px 18px 22px;text-align:center}
-  .logo{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:800;font-size:20px;letter-spacing:1px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b}
-  header.hero h1{margin:0;font-size:26px}
-  header.hero p{margin:6px 0 0;color:#aab3d4;font-size:14px}
+  header.hero{background:var(--ink);color:#fff;padding:22px 16px 18px;text-align:center}
+  .logo{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:1px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b}
+  header.hero h1{margin:0;font-size:24px}
+  header.hero p{margin:5px 0 0;color:#aab3d4;font-size:13px}
+
+  /* شريط العروض */
+  .offers{background:var(--ink2);padding:12px 0 14px}
+  .offers .head{max-width:880px;margin:0 auto 8px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+  .offers .head b{font-size:15px}
+  .offers .head span{font-size:11px;color:#9fb0e0}
+  .offers-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;-webkit-overflow-scrolling:touch}
+  .offers-track::-webkit-scrollbar{height:0}
+  .offer{scroll-snap-align:start;flex:0 0 auto;width:210px;text-align:right;background:linear-gradient(160deg,#12204d,#0b1030);border:1px solid #2b3a72;border-radius:14px;padding:12px;color:#fff;cursor:pointer;font-family:inherit}
+  .offer .badge{display:inline-block;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+  .offer h3{margin:0 0 4px;font-size:15px;line-height:1.35}
+  .offer p{margin:0 0 10px;color:#a9b6e2;font-size:12px;line-height:1.5;min-height:34px}
+  .offer .row{display:flex;align-items:center;justify-content:space-between}
+  .offer .p{font-weight:800;font-size:16px;color:var(--cyan)}
+  .offer .more{font-size:11px;color:#cbd5f5;text-decoration:underline}
+
   .wrap{max-width:880px;margin:0 auto;padding:0 14px}
-  .orderbox{max-width:880px;margin:14px auto 0;padding:0 14px}
-  .orderbox .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
-  .orderbox h2{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:700}
-  .modes{display:flex;gap:8px}
-  .modes button{flex:1;border:1px solid var(--line);background:#fbfcfe;color:var(--ink2);padding:11px 10px;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.35}
-  .modes button small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px}
-  .modes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .modes button.on small{color:#b9c2e2}
-  .fields{display:grid;gap:8px;margin-top:10px}
-  .fields input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;width:100%}
-  .fields input:focus{outline:2px solid var(--cyan);outline-offset:1px}
-  .hint{margin:8px 2px 0;font-size:12px;color:var(--muted);line-height:1.6}
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
   .tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
   .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .tabs button.offers.on{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;border-color:transparent}
+
+  .orderbox{padding:4px 0 2px}
+  .orderbox .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px}
+  .orderbox h2{margin:0 0 7px;font-size:13px;color:var(--muted);font-weight:700}
+  .modes{display:flex;gap:8px}
+  .modes button{flex:1;border:1px solid var(--line);background:#fbfcfe;color:var(--ink2);padding:10px;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.3}
+  .modes button small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+  .modes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .modes button.on small{color:#b9c2e2}
+  .fields{display:grid;gap:8px;margin-top:9px}
+  .fields input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;width:100%}
+  .fields input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+  .hint{margin:7px 2px 0;font-size:12px;color:var(--muted);line-height:1.6}
+
   .grid{display:grid;gap:12px;padding:10px 0 24px}
   .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
   .item .txt{flex:1;min-width:0}
@@ -42,16 +59,33 @@
   .item .price{font-weight:800;font-size:15px;white-space:nowrap;color:var(--ink)}
   .item button{border:0;background:var(--ink);color:#fff;border-radius:10px;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
   .item button:active{transform:scale(.95)}
-  .item.deal{background:linear-gradient(180deg,#f2fdff,#fff);border-color:#c9f1fa}
-  .item.deal .price{color:#0e7490}
+
   .cartbar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px;box-shadow:0 -6px 20px rgba(11,16,48,.08)}
   .cartbar .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px}
-  .cartbar .sum{flex:1;font-size:14px;color:var(--muted)}
+  .cartbar .sum{flex:1;font-size:13px;color:var(--muted)}
   .cartbar .sum b{display:block;color:var(--ink);font-size:17px}
-  .cartbar .go{border:0;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;font-weight:800;padding:12px 20px;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit}
-  #toast{position:fixed;bottom:120px;inset-inline:0;display:flex;justify-content:center;pointer-events:none;padding:0 14px}
+  .cartbar .go{border:0;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;font-weight:800;padding:12px 18px;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit}
+
+  #toast{position:fixed;bottom:150px;inset-inline:0;display:flex;justify-content:center;pointer-events:none;padding:0 14px;z-index:40}
   #toast span{background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s;text-align:center;max-width:560px}
   #toast span.show{opacity:1;transform:none}
+
+  /* شيت تفاصيل العرض */
+  .sheet{position:fixed;inset:0;background:rgba(6,10,30,.55);display:none;align-items:flex-end;z-index:50}
+  .sheet.show{display:flex}
+  .sheet-card{background:#fff;width:100%;max-width:880px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px 22px;max-height:82vh;overflow:auto}
+  .sheet-card .badge{display:inline-block;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+  .sheet-card h3{margin:0 0 6px;font-size:19px}
+  .sheet-card .desc{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.6}
+  .sheet-card h4{margin:0 0 6px;font-size:13px;color:var(--ink2)}
+  .sheet-card ul{margin:0 0 14px;padding-inline-start:20px;color:var(--ink2);font-size:14px;line-height:1.9}
+  .sheet-card .pr{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+  .sheet-card .pr b{font-size:20px}
+  .sheet-card .acts{display:flex;gap:10px;margin-top:14px}
+  .sheet-card .acts button{flex:1;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
+  .sheet-card .add{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b}
+  .sheet-card .close{background:#eef1f8;color:var(--ink2)}
+
   footer.note{max-width:880px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 </style>
 </head>
@@ -64,20 +98,26 @@
   <p>منيو تجريبي على باركود — اختار وصنّف وسيب الباقي علينا</p>
 </header>
 
-<div class="orderbox">
-  <div class="card">
-    <h2>هتطلب إزاي؟</h2>
-    <div class="modes" id="modes">
-      <button data-mode="in" class="on">جوه المكان<small>طلب على الطاولة</small></button>
-      <button data-mode="out">دليفري بره<small>توصيل للعنوان</small></button>
-    </div>
-    <div class="fields" id="fields"></div>
-    <p class="hint" id="modeHint">الطلب بيتبعت للكافيه على الطاولة اللي تكتب رقمها.</p>
-  </div>
-</div>
+<section class="offers">
+  <div class="head"><b>عروض الكافيه</b><span>اسحب وشوف الباقي ←</span></div>
+  <div class="offers-track" id="offers"></div>
+</section>
 
 <div class="wrap">
   <nav class="tabs" id="tabs"></nav>
+
+  <div class="orderbox">
+    <div class="card">
+      <h2>هتطلب إزاي؟</h2>
+      <div class="modes" id="modes">
+        <button data-mode="in" class="on">جوه المكان<small>طلب على الطاولة</small></button>
+        <button data-mode="out">دليفري بره<small>توصيل للعنوان</small></button>
+      </div>
+      <div class="fields" id="fields"></div>
+      <p class="hint" id="modeHint">الطلب بيتبعت للكافيه على الطاولة اللي تكتب رقمها.</p>
+    </div>
+  </div>
+
   <div class="grid" id="items"></div>
 </div>
 
@@ -89,22 +129,32 @@
 </div>
 <div id="toast"><span id="toastTxt"></span></div>
 
+<div class="sheet" id="sheet">
+  <div class="sheet-card" id="sheetCard"></div>
+</div>
+
 <footer class="note">
   دي نسخة تجريبية معمولة بـ«بلس ديجيتال» عشان تجرب شكل المنيو على الموبايل.<br>
   عايز منيو زي ده لمكانك؟ <a href="../../#contact">كلمنا من الموقع</a>.
 </footer>
 
 <script>
-var CATS = ["عروض", "قهوة ساخنة", "مشروبات باردة", "حلويات", "ساندوتشات"];
+var CATS = ["قهوة ساخنة", "مشروبات باردة", "حلويات", "ساندوتشات"];
+
+var OFFERS = [
+  {name:"عرض الفطار", tagline:"قهوة + كرواسون + عصير", price:130,
+   inside:["قهوة ساخنة (أي نوع من القايمة)", "كرواسون زبدة طازة", "عصير برتقال فريش"]},
+  {name:"عرض الاثنين مع بعض", tagline:"٢ قهوة + قطعة حلويات", price:150,
+   inside:["٢ قهوة ساخنة (أي نوع)", "قطعة حلويات (تشيز كيك أو براوني)"]},
+  {name:"عرض الشلة", tagline:"٤ مشروبات + ٢ ساندوتش + بطاطس", price:340,
+   inside:["٤ مشروبات باردة (أي نوع)", "٢ ساندوتش (كلوب أو دجاج)", "طبق بطاطس كبير"]},
+  {name:"عرض الحلويات", tagline:"٣ قطع حلويات + ٢ قهوة تركي", price:240,
+   inside:["٣ قطع حلويات مشكلة", "٢ قهوة تركي"]},
+  {name:"عرض الدليفري", tagline:"٢ ساندوتش + ٢ عصير، التوصيل علينا", price:250,
+   inside:["٢ ساندوتش (كلوب أو حلومي)", "٢ عصير فريش", "التوصيل مجاني لحد ٥ كم"]}
+];
 
 var MENU = [
-  /* ---------- عروض ---------- */
-  {cat:"عروض", name:"عرض الفطار", desc:"قهوة ساخنة + كرواسون زبدة + عصير برتقال", price:130, deal:true},
-  {cat:"عروض", name:"عرض الاثنين مع بعض", desc:"٢ قهوة ساخنة (أي نوع) + قطعة حلويات", price:150, deal:true},
-  {cat:"عروض", name:"عرض الشلة", desc:"٤ مشروبات باردة + ٢ ساندوتش + طبق بطاطس", price:340, deal:true},
-  {cat:"عروض", name:"عرض الحلويات", desc:"٣ قطع حلويات مشكلة + ٢ قهوة تركي", price:240, deal:true},
-  {cat:"عروض", name:"عرض الدليفري", desc:"٢ ساندوتش + ٢ عصير فريش، والتوصيل علينا", price:250, deal:true},
-
   /* ---------- قهوة ساخنة ---------- */
   {cat:"قهوة ساخنة", name:"إسبريسو", desc:"شوت واحد، تحميص غامق", price:45},
   {cat:"قهوة ساخنة", name:"دوبل إسبريسو", desc:"شوتين، طعم أقوى", price:55},
@@ -162,11 +212,35 @@ var sumEl = document.getElementById("sum");
 var modesEl = document.getElementById("modes");
 var fieldsEl = document.getElementById("fields");
 var hintEl = document.getElementById("modeHint");
+var offersEl = document.getElementById("offers");
+var sheetEl = document.getElementById("sheet");
+var sheetCard = document.getElementById("sheetCard");
 
+function priceOf(key){
+  if(key.charAt(0) === "o") return OFFERS[+key.slice(1)].price;
+  return MENU[+key.slice(1)].price;
+}
+function nameOf(key){
+  if(key.charAt(0) === "o") return OFFERS[+key.slice(1)].name;
+  return MENU[+key.slice(1)].name;
+}
+
+function renderOffers(){
+  var html = "";
+  OFFERS.forEach(function(o, i){
+    html += '<button class="offer" data-o="' + i + '">' +
+              '<span class="badge">عرض</span>' +
+              '<h3>' + o.name + '</h3>' +
+              '<p>' + o.tagline + '</p>' +
+              '<div class="row"><span class="p">' + o.price + ' ج</span><span class="more">شوف اللي جواه</span></div>' +
+            '</button>';
+  });
+  offersEl.innerHTML = html;
+}
 function renderTabs(){
   var html = "";
   CATS.forEach(function(c){
-    html += '<button data-cat="' + c + '" class="' + (c === active ? "on" : "") + (c === "عروض" ? " offers" : "") + '">' + c + '</button>';
+    html += '<button data-cat="' + c + '" class="' + (c === active ? "on" : "") + '">' + c + '</button>';
   });
   tabsEl.innerHTML = html;
 }
@@ -174,7 +248,7 @@ function renderItems(){
   var html = "";
   MENU.forEach(function(it, i){
     if(it.cat !== active) return;
-    html += '<div class="item' + (it.deal ? " deal" : "") + '"><div class="txt"><h3>' + it.name + '</h3><p>' + it.desc + '</p></div>' +
+    html += '<div class="item"><div class="txt"><h3>' + it.name + '</h3><p>' + it.desc + '</p></div>' +
             '<div class="price">' + it.price + ' ج</div>' +
             '<button data-i="' + i + '" aria-label="أضف">+</button></div>';
   });
@@ -192,7 +266,7 @@ function renderFields(){
 }
 function renderCart(){
   var n = 0, total = 0;
-  Object.keys(cart).forEach(function(k){ n += cart[k]; total += cart[k] * MENU[k].price; });
+  Object.keys(cart).forEach(function(k){ n += cart[k]; total += cart[k] * priceOf(k); });
   sumEl.innerHTML = n ? ('<b>' + total + ' ج</b>' + n + ' صنف في السلة') : "السلة فاضية";
 }
 function toast(msg){
@@ -201,7 +275,38 @@ function toast(msg){
   clearTimeout(window._tt);
   window._tt = setTimeout(function(){ t.className = ""; }, 2600);
 }
+function openOffer(i){
+  var o = OFFERS[i];
+  var li = o.inside.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+  sheetCard.innerHTML = '<span class="badge">عرض</span>' +
+    '<h3>' + o.name + '</h3>' +
+    '<p class="desc">' + o.tagline + '</p>' +
+    '<h4>العرض بيشمل:</h4><ul>' + li + '</ul>' +
+    '<div class="pr"><span>سعر العرض</span><b>' + o.price + ' ج</b></div>' +
+    '<div class="acts"><button class="add" data-add="' + i + '">أضف العرض للسلة</button>' +
+    '<button class="close" data-close="1">رجوع</button></div>';
+  sheetEl.classList.add("show");
+}
+function closeSheet(){ sheetEl.classList.remove("show"); }
 
+offersEl.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-o]");
+  if(!b) return;
+  openOffer(+b.getAttribute("data-o"));
+});
+sheetEl.addEventListener("click", function(e){
+  if(e.target === sheetEl){ closeSheet(); return; }
+  var add = e.target.closest("button[data-add]");
+  if(add){
+    var i = add.getAttribute("data-add");
+    var k = "o" + i;
+    cart[k] = (cart[k] || 0) + 1;
+    renderCart(); closeSheet();
+    toast("اتضاف للسلة: " + OFFERS[+i].name);
+    return;
+  }
+  if(e.target.closest("button[data-close]")) closeSheet();
+});
 tabsEl.addEventListener("click", function(e){
   var b = e.target.closest("button[data-cat]");
   if(!b) return;
@@ -211,10 +316,10 @@ tabsEl.addEventListener("click", function(e){
 itemsEl.addEventListener("click", function(e){
   var b = e.target.closest("button[data-i]");
   if(!b) return;
-  var i = b.getAttribute("data-i");
-  cart[i] = (cart[i] || 0) + 1;
+  var k = "m" + b.getAttribute("data-i");
+  cart[k] = (cart[k] || 0) + 1;
   renderCart();
-  toast("اتضاف: " + MENU[i].name);
+  toast("اتضاف: " + nameOf(k));
 });
 modesEl.addEventListener("click", function(e){
   var b = e.target.closest("button[data-mode]");
@@ -240,7 +345,7 @@ document.getElementById("go").addEventListener("click", function(){
   toast("دي نسخة تجريبية — طلب " + where + " مش بيتبعت فعلاً");
 });
 
-renderTabs(); renderItems(); renderCart(); renderFields();
+renderOffers(); renderTabs(); renderItems(); renderCart(); renderFields();
 </script>
 </body>
 </html>
