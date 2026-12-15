@@ -152,3 +152,50 @@ grant execute on function public.pd_submit_system(jsonb) to anon, authenticated;
 -- ---------- كود التنشيط (يتشال أوتوماتيك أول ما تحدد كلمة السر) ----------
 insert into public.pd_settings(key, value) values ('activation_code', 'PD7K4M')
   on conflict (key) do nothing;
+
+-- ---------- إعدادات صفحة المعرض (سوق سيارات معرض أوتوزين) ----------
+create table if not exists public.pd_showroom (
+  id int primary key default 1,
+  updated_at timestamptz not null default now(),
+  phone text,
+  whatsapp text,
+  address text,
+  banner_url text,
+  video_url text,
+  facebook text,
+  instagram text,
+  tiktok text,
+  constraint pd_showroom_single check (id = 1)
+);
+alter table public.pd_showroom enable row level security;
+insert into public.pd_showroom(id) values (1) on conflict do nothing;
+
+create or replace function public.pd_showroom_get()
+returns jsonb language sql security definer set search_path = public as $$
+  select coalesce((select to_jsonb(x) from public.pd_showroom x where x.id = 1), '{}'::jsonb);
+$$;
+
+create or replace function public.pd_showroom_save(pass text, p jsonb)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare h text;
+begin
+  select value into h from public.pd_settings where key = 'pass_hash';
+  if h is null or extensions.crypt(coalesce(pass, ''), h) <> h then
+    return jsonb_build_object('ok', false, 'error', 'pass');
+  end if;
+  update public.pd_showroom set
+    phone      = left(coalesce(p->>'phone', ''), 30),
+    whatsapp   = left(coalesce(p->>'whatsapp', ''), 30),
+    address    = left(coalesce(p->>'address', ''), 200),
+    banner_url = left(coalesce(p->>'banner_url', ''), 500),
+    video_url  = left(coalesce(p->>'video_url', ''), 500),
+    facebook   = left(coalesce(p->>'facebook', ''), 300),
+    instagram  = left(coalesce(p->>'instagram', ''), 300),
+    tiktok     = left(coalesce(p->>'tiktok', ''), 300),
+    updated_at = now()
+  where id = 1;
+  return jsonb_build_object('ok', true);
+end $$;
+
+grant execute on function public.pd_showroom_get() to anon, authenticated;
+grant execute on function public.pd_showroom_save(text, jsonb) to anon, authenticated;

@@ -66,6 +66,10 @@
   footer b{color:var(--ink)}
   footer .contact{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   footer .contact a{text-decoration:none;font-weight:700;color:var(--ink2)}
+  .hero{background-size:cover;background-position:center}
+  #mediaWrap{padding-top:20px}
+  #mediaWrap .media-title{font-weight:800;margin:0 0 10px;font-size:16px}
+  .vid{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;display:block;background:#000}
 </style>
 </head>
 <body>
@@ -80,6 +84,8 @@
   <p>في معرض أوتوزين كل عربية معروضة معاها كيلومتراتها وموديلها وسعرها. المعرض بيخدم الجيزة والقاهرة.</p>
   <div class="btns" id="heroBtns"></div>
 </div></section>
+
+<div class="wrap" id="mediaWrap"></div>
 
 <div class="wrap">
   <div class="chips" id="chips"></div>
@@ -98,9 +104,11 @@
    سيب أي خانة فاضية لحد ما تتوفر، ومش هيظهر أي رقم وهمي على الصفحة.
    ========================================================= */
 var SHOP = {
-  phone: "",
-  whatsapp: "",
-  address: "",
+  phone: "",        /* رقم التليفون */
+  whatsapp: "",     /* رقم الواتس */
+  address: "",      /* العنوان */
+  banner: "",       /* لينك صورة البانر */
+  video: "",        /* لينك فيديو يوتيوب أو ملف mp4 */
   facebook: "",
   instagram: "",
   tiktok: ""
@@ -174,11 +182,49 @@ function renderCars(){
   });
   carsEl.innerHTML = h;
 }
+function renderMedia(){
+  if (SHOP.banner) {
+    var h = document.getElementById("hero");
+    h.style.backgroundImage = 'linear-gradient(rgba(11,16,48,.72),rgba(11,16,48,.88)), url(' + SHOP.banner + ')';
+  }
+  var v = SHOP.video || "";
+  var w = document.getElementById("mediaWrap");
+  if (!v) { w.innerHTML = ""; return; }
+  var yt = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+  var html = yt
+    ? '<iframe class="vid" src="https://www.youtube.com/embed/' + yt[1] + '" title="فيديو المعرض" loading="lazy" allowfullscreen></iframe>'
+    : '<video class="vid" src="' + v + '" controls playsinline preload="metadata"></video>';
+  w.innerHTML = '<div class="media-title">فيديو المعرض</div>' + html;
+}
+
 chipsEl.addEventListener("click", function(e){
   var b = e.target.closest("button[data-t]"); if(!b) return;
   active = b.getAttribute("data-t"); renderChips(); renderCars();
 });
-renderContact(); renderChips(); renderCars();
+/* إعدادات المعرض بتيجي من قاعدة البيانات (لو اتظبطت) — غير كده الصفحة بتشتغل بالإعدادات اللي فوق */
+function loadShop(){
+  try {
+    fetch("https://rvsjckagzjismlrhveso.supabase.co/rest/v1/rpc/pd_showroom_get", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": "sb_publishable_hB_Df_Z8Rm5HhSyVLEFDGQ__EZ8Gbg7",
+        "Authorization": "Bearer sb_publishable_hB_Df_Z8Rm5HhSyVLEFDGQ__EZ8Gbg7"
+      },
+      body: "{}"
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || typeof d !== "object") return;
+      Object.keys(SHOP).forEach(function (k) {
+        if (d[k]) SHOP[k] = d[k];
+        if (!SHOP[k] && d[k + "_url"]) SHOP[k] = d[k + "_url"];
+      });
+      hasWa = !!(SHOP.whatsapp || SHOP.phone);
+      renderContact(); renderMedia(); renderCars();
+    }).catch(function () {});
+  } catch (e) {}
+}
+
+renderContact(); renderMedia(); renderChips(); renderCars(); loadShop();
 </script>
 </body>
 </html>
