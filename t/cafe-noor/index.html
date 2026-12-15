@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كافيه نور — منيو تجريبي | بلس ديجيتال</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="نسخة تجريبية لمنيو QR من بلس ديجيتال — منيو كافيه بتصنيفات وأسعار وسلة طلبات.">
+<style>
+  :root{ --ink:#0b1030; --ink2:#1a2350; --cyan:#22d3ee; --blue:#3b82f6; --line:#e6e9f2; --muted:#6b7391; --bg:#f6f7fb; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;padding-bottom:96px}
+  a{color:inherit}
+  .demobar{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04202b;font-size:13px;font-weight:700;text-align:center;padding:8px 14px}
+  .demobar a{color:#04202b;text-decoration:underline}
+  header.hero{background:var(--ink);color:#fff;padding:28px 18px 22px;text-align:center}
+  .logo{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:800;font-size:20px;letter-spacing:1px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b}
+  header.hero h1{margin:0;font-size:26px}
+  header.hero p{margin:6px 0 0;color:#aab3d4;font-size:14px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 14px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5}
+  .tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;gap:12px;padding:10px 0 24px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+  .item .txt{flex:1;min-width:0}
+  .item h3{margin:0 0 4px;font-size:16px}
+  .item p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+  .item .price{font-weight:800;font-size:15px;white-space:nowrap;color:var(--ink)}
+  .item button{border:0;background:var(--ink);color:#fff;border-radius:10px;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+  .item button:active{transform:scale(.95)}
+  .cartbar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px;box-shadow:0 -6px 20px rgba(11,16,48,.08)}
+  .cartbar .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .cartbar .sum{flex:1;font-size:14px;color:var(--muted)}
+  .cartbar .sum b{display:block;color:var(--ink);font-size:17px}
+  .cartbar .go{border:0;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04202b;font-weight:800;padding:12px 20px;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit}
+  #toast{position:fixed;bottom:104px;inset-inline:0;display:flex;justify-content:center;pointer-events:none}
+  #toast span{background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s}
+  #toast span.show{opacity:1;transform:none}
+  footer.note{max-width:880px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+<div class="demobar">نسخة تجريبية من <a href="../../">بلس ديجيتال</a> — الطلبات هنا مش بتتبعت لأي حد</div>
+
+<header class="hero">
+  <div class="logo">CN</div>
+  <h1>كافيه نور</h1>
+  <p>منيو تجريبي على باركود — اختار وصنّف وسيب الباقي علينا</p>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs"></nav>
+  <div class="grid" id="items"></div>
+</div>
+
+<div class="cartbar">
+  <div class="in">
+    <div class="sum" id="sum">السلة فاضية</div>
+    <button class="go" id="go">أرسل الطلب</button>
+  </div>
+</div>
+<div id="toast"><span id="toastTxt"></span></div>
+
+<footer class="note">
+  دي نسخة تجريبية معمولة بـ«بلس ديجيتال» عشان تجرب شكل المنيو على الموبايل.<br>
+  عايز منيو زي ده لمكانك؟ <a href="../../#contact">كلمنا من الموقع</a>.
+</footer>
+
+<script>
+var MENU = [
+  {cat:"قهوة ساخنة", name:"إسبريسو", desc:"شوت واحد، تحميص غامق", price:45},
+  {cat:"قهوة ساخنة", name:"أمريكانو", desc:"إسبريسو مع مياه ساخنة", price:50},
+  {cat:"قهوة ساخنة", name:"لاتيه", desc:"إسبريسو مع لبن مبخّر", price:65},
+  {cat:"قهوة ساخنة", name:"كابتشينو", desc:"رغوة لبن كتير وشوت قهوة", price:65},
+  {cat:"قهوة ساخنة", name:"قهوة تركي", desc:"على الطريقة التركي، سادة أو سكر", price:40},
+  {cat:"قهوة ساخنة", name:"موكا", desc:"شوكولاتة وقهوة ولبن", price:75},
+  {cat:"مشروبات باردة", name:"آيس لاتيه", desc:"قهوة ولبن على تلج", price:70},
+  {cat:"مشروبات باردة", name:"آيس سبانيش لاتيه", desc:"لبن مكثف مع إسبريسو", price:80},
+  {cat:"مشروبات باردة", name:"فرابيه كراميل", desc:"مخفوق كراميل بالكريمة", price:85},
+  {cat:"مشروبات باردة", name:"عصير برتقال", desc:"برتقال فريش معصور في المحل", price:55},
+  {cat:"مشروبات باردة", name:"ليمون نعناع", desc:"ليمون طازة ونعناع", price:50},
+  {cat:"حلويات", name:"تشيز كيك", desc:"قطعة تشيز كيك بصوص فراولة", price:90},
+  {cat:"حلويات", name:"براوني", desc:"براوني شوكولاتة دافية", price:85},
+  {cat:"حلويات", name:"كرواسون", desc:"كرواسون زبدة طازة", price:55},
+  {cat:"حلويات", name:"كوكيز", desc:"قطعتين كوكيز شوكولاتة", price:40},
+  {cat:"ساندوتشات", name:"كلوب ساندوتش", desc:"فراخ وجبنة وبيض مع بطاطس", price:110},
+  {cat:"ساندوتشات", name:"حلومي مشوي", desc:"حلومي وخضار مشوي في خبز بلدي", price:85},
+  {cat:"ساندوتشات", name:"تونة", desc:"تونة ومايونيز وخس", price:95},
+  {cat:"ساندوتشات", name:"دجاج مشوي", desc:"صدور فراخ مشوية وصوص ثومية", price:105}
+];
+
+var cats = [];
+MENU.forEach(function(it){ if(cats.indexOf(it.cat) === -1) cats.push(it.cat); });
+var active = cats[0];
+var cart = {};
+
+var tabsEl = document.getElementById("tabs");
+var itemsEl = document.getElementById("items");
+var sumEl = document.getElementById("sum");
+
+function renderTabs(){
+  var html = "";
+  cats.forEach(function(c){
+    html += '<button data-cat="' + c + '" class="' + (c === active ? "on" : "") + '">' + c + '</button>';
+  });
+  tabsEl.innerHTML = html;
+}
+function renderItems(){
+  var html = "";
+  MENU.forEach(function(it, i){
+    if(it.cat !== active) return;
+    html += '<div class="item"><div class="txt"><h3>' + it.name + '</h3><p>' + it.desc + '</p></div>' +
+            '<div class="price">' + it.price + ' ج</div>' +
+            '<button data-i="' + i + '" aria-label="أضف">+</button></div>';
+  });
+  itemsEl.innerHTML = html;
+}
+function renderCart(){
+  var n = 0, total = 0;
+  Object.keys(cart).forEach(function(k){ n += cart[k]; total += cart[k] * MENU[k].price; });
+  sumEl.innerHTML = n ? ('<b>' + total + ' ج</b>' + n + ' صنف في السلة') : "السلة فاضية";
+}
+function toast(msg){
+  var t = document.getElementById("toastTxt");
+  t.textContent = msg; t.className = "show";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(function(){ t.className = ""; }, 2200);
+}
+
+tabsEl.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-cat]");
+  if(!b) return;
+  active = b.getAttribute("data-cat");
+  renderTabs(); renderItems();
+});
+itemsEl.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-i]");
+  if(!b) return;
+  var i = b.getAttribute("data-i");
+  cart[i] = (cart[i] || 0) + 1;
+  renderCart();
+  toast("اتضاف: " + MENU[i].name);
+});
+document.getElementById("go").addEventListener("click", function(){
+  var n = Object.keys(cart).length;
+  if(!n){ toast("السلة فاضية — اضغط + على أي صنف"); return; }
+  toast("دي نسخة تجريبية — الطلب مش بيتبعت فعلاً");
+});
+
+renderTabs(); renderItems(); renderCart();
+</script>
+</body>
+</html>
