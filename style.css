@@ -252,6 +252,7 @@ html[dir="ltr"] .form select{background-position:calc(100% - 24px) 22px,calc(100
   padding:clamp(20px,3vw,30px);margin-bottom:18px;
 }
 .steps h3,.terms h3{color:#fff;font-size:19px;margin-bottom:14px}
+.steps-note{margin-top:16px;font-size:15px;font-weight:700;color:#9fe9ff}
 .steps ol{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
 .steps li{
   counter-increment:st;position:relative;padding-inline-start:44px;
